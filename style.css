@@ -150,5 +150,6 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 .site-foot h4{color:var(--lime);font:700 15px "Lato",system-ui,sans-serif;margin:0 0 12px}
 .site-foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .site-foot a{text-decoration:none}.site-foot a:hover{text-decoration:underline}
-.foot-disc{border-top:1px solid #ffffff26;margin-top:40px;padding-top:20px;font-size:13px;opacity:.85;display:grid;gap:8px}
+.foot-disc{border-top:1px solid #ffffff26;margin-top:40px;padding-top:20px;font-size:13px;opacity:.85;display:grid;gap:6px}
+.foot-disc p{margin:0}
 .ad-slot{display:none}
