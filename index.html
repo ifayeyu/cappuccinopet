@@ -1,1058 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cappuccino — Your dog's health, in view.</title>
-  <meta name="description" content="Cappuccino reads your dog's records, watches the health pattern between vet visits, and sends a warm monthly briefing." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cappuccino | Vet-reviewed dog health &amp; lifestyle guides</title>
+<meta name="claude:search" content="Cappuccino, a dog health and lifestyle magazine website. Readers browse vet-reviewed articles on vaccines, nutrition, senior care, boarding, breeds and shopping guides. Forest-green header with a centered wordmark and golden-hour dog photography. A pet blog in the style of an editorial magazine.">
+<meta name="description" content="Clear, vet-reviewed answers on dog vaccines, nutrition, senior care, boarding, breeds and gear, from Cappuccino.">
 
-  <link rel="canonical" href="https://cappuccino.pet/" />
-  <link rel="icon" href="/Images/favicon.ico" sizes="32x32" />
-  <link rel="icon" href="/Images/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#F5EFE6" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Cappuccino" />
-  <meta property="og:url" content="https://cappuccino.pet/" />
-  <meta property="og:title" content="Cappuccino — Your dog’s health, in view." />
-  <meta property="og:description" content="Cappuccino reads your dog’s records, watches the health pattern between vet visits, and sends a warm monthly briefing." />
-  <meta property="og:image" content="https://cappuccino.pet/Images/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Cappuccino — your dog’s health, in view." />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Cappuccino — Your dog’s health, in view." />
-  <meta name="twitter:description" content="Cappuccino reads your dog’s records, watches the health pattern between vet visits, and sends a warm monthly briefing." />
-  <meta name="twitter:image" content="https://cappuccino.pet/Images/og-image.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" />
-
-  <style>
-    :root {
-      /* Colors */
-      --cream: #F5EFE6;
-      --milk-foam: #FAF6F0;
-      --porcelain: #FFFDF9;
-      --espresso: #3B2A20;
-      --espresso-70: #5C4A3F;
-      --espresso-40: #9E938B;
-      --espresso-20: #D6CFC8;
-      --amber: #C89B5B;
-      --amber-hover: #B8894A;
-      --amber-soft: #EFDDC1;
-      --sage: #8FA78A;
-      --sage-soft: #DCE5D8;
-      --dusty-rose: #B97A6E;
-      --dusty-rose-soft: #EAD1CB;
-
-      /* Spacing */
-      --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
-      --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
-      --s-9: 96px; --s-10: 128px;
-
-      /* Radii */
-      --r-sm: 6px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px; --r-full: 999px; --r-btn: 24px;
-
-      /* Shadows */
-      --shadow-xs: 0 1px 2px rgba(59, 42, 32, 0.04);
-      --shadow-sm: 0 2px 8px rgba(59, 42, 32, 0.06);
-      --shadow-md: 0 8px 24px rgba(59, 42, 32, 0.08);
-      --shadow-lg: 0 20px 48px rgba(59, 42, 32, 0.10);
-      --shadow-hero: 0 32px 80px rgba(59, 42, 32, 0.12), 0 4px 12px rgba(59, 42, 32, 0.06);
-
-      /* Motion */
-      --ease: cubic-bezier(0.32, 0.72, 0, 1);
-      --dur-fast: 180ms;
-      --dur-med: 320ms;
-      --dur-slow: 640ms;
-
-      /* Layout */
-      --container-max: 1120px;
-      --nav-height: 72px;
-
-      /* Fonts */
-      --font-display: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Instrument Serif', 'Fraunces', Georgia, serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      font-size: 17px;
-      line-height: 1.55;
-      color: var(--espresso-70);
-      background: var(--cream);
-      -webkit-font-smoothing: antialiased;
-      letter-spacing: -0.011em;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: 0 var(--s-6);
-    }
-    @media (max-width: 720px) {
-      .container { padding: 0 var(--s-5); }
-    }
-
-    /* ------- NAV ------- */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      height: var(--nav-height);
-      background: rgba(245, 239, 230, 0.85);
-      backdrop-filter: saturate(150%) blur(12px);
-      -webkit-backdrop-filter: saturate(150%) blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color var(--dur-med) var(--ease);
-    }
-    .nav.scrolled { border-bottom-color: var(--espresso-20); }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 100%;
-    }
-    .wordmark {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 26px;
-      font-variation-settings: 'opsz' 24, 'wght' 600;
-      color: var(--espresso-70);
-      letter-spacing: -0.02em;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: var(--s-5);
-      font-size: 15px;
-    }
-    .nav-links a { color: var(--espresso-70); transition: color var(--dur-fast) var(--ease); }
-    .nav-links a:hover { color: var(--espresso); }
-
-    /* ------- HAMBURGER (mobile nav) ------- */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      width: 40px;
-      height: 40px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      z-index: 30;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--espresso-70);
-      border-radius: 2px;
-      transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    @media (max-width: 860px) {
-      .hamburger { display: flex; }
-      .nav-links {
-        position: fixed;
-        top: var(--nav-height);
-        left: 0; right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        background: var(--porcelain);
-        border-bottom: 1px solid var(--espresso-20);
-        padding: var(--s-3) var(--s-5) var(--s-5);
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transition: max-height var(--dur-med) var(--ease), opacity var(--dur-fast) var(--ease);
-      }
-      .nav-links.open { max-height: 80vh; opacity: 1; overflow-y: auto; }
-      .nav-links a, .nav-links .btn {
-        width: 100%;
-        padding: var(--s-4) 0;
-        font-size: 17px;
-        border-bottom: 1px solid var(--espresso-20);
-        justify-content: flex-start;
-        height: auto;
-      }
-      .nav-links a:last-of-type { border-bottom: none; }
-      .nav-links .btn { margin-top: var(--s-3); justify-content: center; border-bottom: none; }
-    }
-
-    /* ------- BUTTONS ------- */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 48px;
-      padding: 0 22px;
-      border-radius: var(--r-btn);
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.005em;
-      cursor: pointer;
-      border: none;
-      transition: all var(--dur-fast) var(--ease);
-    }
-    .btn-primary {
-      background: var(--amber);
-      color: var(--espresso);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-primary:hover {
-      background: var(--amber-hover);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-    }
-    .btn-primary:active { transform: translateY(0); box-shadow: var(--shadow-xs); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--espresso-70);
-      border: 1.5px solid var(--espresso-20);
-    }
-    .btn-ghost:hover { background: var(--milk-foam); border-color: var(--espresso-40); }
-
-    .btn-sm { height: 48px; padding: 0 16px; font-size: 14px; }
-
-    /* ------- HERO ------- */
-    .hero {
-      padding: var(--s-10) 0 var(--s-9);
-      overflow: hidden;
-      position: relative;
-    }
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: var(--s-9);
-      align-items: center;
-    }
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; gap: var(--s-8); }
-      .hero { padding: var(--s-8) 0; }
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px 6px 8px;
-      background: var(--amber-soft);
-      color: var(--espresso-70);
-      border-radius: var(--r-full);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0;
-      margin-bottom: var(--s-5);
-    }
-    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber-hover); }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 57px;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      color: var(--espresso-70);
-      font-variation-settings: 'opsz' 144, 'wght' 600;
-      margin-bottom: var(--s-5);
-    }
-    .hero h1 .serif {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: -0.015em;
-      color: var(--espresso-70);
-      display: block;
-      margin-top: 0.15em;
-      font-size: 1em;
-    }
-    @media (max-width: 720px) { .hero h1 { font-size: 38px; } }
-
-    .hero p.subhead {
-      font-size: 17px;
-      line-height: 1.6;
-      color: var(--espresso-70);
-      max-width: 480px;
-      margin-bottom: var(--s-7);
-    }
-    .hero-ctas { display: flex; gap: var(--s-3); flex-wrap: wrap; }
-
-    /* ------- HERO VISUAL (device / dashboard preview) ------- */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-    .device {
-      width: 100%;
-      max-width: 460px;
-      background: var(--porcelain);
-      border: 1px solid var(--espresso-20);
-      border-radius: var(--r-xl);
-      padding: var(--s-6);
-      box-shadow: var(--shadow-hero);
-      position: relative;
-    }
-    .device-header {
-      display: flex;
-      align-items: center;
-      gap: var(--s-3);
-      padding-bottom: var(--s-5);
-      border-bottom: 1px solid var(--espresso-20);
-      margin-bottom: var(--s-5);
-    }
-    .avatar {
-      width: 44px; height: 44px; border-radius: var(--r-full);
-      background: linear-gradient(135deg, var(--amber-soft), var(--dusty-rose-soft));
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      color: var(--espresso-70);
-      font-size: 22px;
-    }
-    .device-header-text .name {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 22px;
-      color: var(--espresso-70);
-      letter-spacing: -0.01em;
-    }
-    .device-header-text .meta {
-      font-size: 13px;
-      color: var(--espresso-40);
-      margin-top: 2px;
-    }
-    .status-chip {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      background: var(--sage-soft);
-      color: #5C7358;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: var(--r-full);
-    }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
-
-    .metric-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: var(--s-3) 0;
-      border-bottom: 1px solid rgba(214, 207, 200, 0.5);
-      font-size: 15px;
-    }
-    .metric-row:last-child { border-bottom: none; }
-    .metric-label { color: var(--espresso-70); }
-    .metric-value { font-weight: 600; color: var(--espresso-70); font-variant-numeric: tabular-nums; }
-    .metric-delta {
-      font-size: 12px;
-      color: var(--espresso-40);
-      margin-left: var(--s-2);
-      font-weight: 500;
-    }
-    .metric-delta.up { color: var(--dusty-rose); }
-    .metric-delta.down { color: var(--sage); }
-
-    .device-note {
-      margin-top: var(--s-5);
-      padding: var(--s-4);
-      background: var(--cream);
-      border-radius: var(--r-md);
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--espresso-70);
-      display: flex;
-      gap: 10px;
-    }
-    .device-note-mark {
-      flex-shrink: 0;
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: var(--amber);
-      color: var(--espresso);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 12px;
-    }
-
-    /* ------- SECTION scaffold ------- */
-    .section { padding: var(--s-9) 0; }
-    @media (max-width: 720px) { .section { padding: var(--s-8) 0; } }
-    .section-head { max-width: 720px; margin-bottom: var(--s-8); }
-    .section-eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--amber-hover);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: var(--s-3);
-    }
-    .section h2 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 44px;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      font-variation-settings: 'opsz' 144, 'wght' 600;
-      color: var(--espresso-70);
-    }
-    .section h2 .serif {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: -0.015em;
-      color: var(--espresso-70);
-    }
-    @media (max-width: 720px) { .section h2 { font-size: 32px; } }
-    .section-lede {
-      font-size: 20px;
-      line-height: 1.55;
-      color: var(--espresso-70);
-      margin-top: var(--s-5);
-      max-width: 620px;
-    }
-
-    /* ------- WHY (Leo section) ------- */
-    .why { background: var(--milk-foam); }
-    .why-content { max-width: 720px; }
-    .why p {
-      font-size: 17px;
-      line-height: 1.7;
-      color: var(--espresso-70);
-      margin-bottom: var(--s-5);
-      font-family: var(--font-body);
-      font-weight: 400;
-      letter-spacing: -0.011em;
-    }
-    .why p:last-child { margin-bottom: 0; }
-    .why em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 20px;
-      color: var(--espresso-70);
-      letter-spacing: -0.015em;
-      line-height: 1.4;
-    }
-
-    /* ------- STEPS ------- */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--s-6);
-    }
-    @media (max-width: 900px) { .steps { grid-template-columns: 1fr; gap: var(--s-5); } }
-    .step {
-      background: var(--milk-foam);
-      border: 1px solid var(--espresso-20);
-      border-radius: var(--r-lg);
-      padding: var(--s-6);
-      position: relative;
-      transition: transform var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease);
-    }
-    .step:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px; height: 32px;
-      background: var(--amber-soft);
-      color: var(--espresso-70);
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 15px;
-      border-radius: var(--r-full);
-      margin-bottom: var(--s-5);
-    }
-    .step h3 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-      margin-bottom: var(--s-3);
-      font-variation-settings: 'opsz' 24, 'wght' 600;
-    }
-    .step p {
-      font-size: 16px;
-      line-height: 1.55;
-      color: var(--espresso-70);
-    }
-
-    /* ------- WATCH TILES ------- */
-    .watch { background: var(--milk-foam); }
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--s-5);
-    }
-    @media (max-width: 720px) { .tiles { grid-template-columns: 1fr; } }
-    .tile {
-      background: var(--porcelain);
-      border: 1px solid var(--espresso-20);
-      border-radius: var(--r-lg);
-      padding: var(--s-6);
-      display: flex;
-      gap: var(--s-5);
-      align-items: flex-start;
-    }
-    .tile-icon {
-      flex-shrink: 0;
-      width: 44px; height: 44px;
-      background: var(--amber-soft);
-      color: var(--amber-hover);
-      border-radius: var(--r-md);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .tile-icon svg { width: 22px; height: 22px; stroke-width: 1.5; }
-    .tile h3 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 19px;
-      margin-bottom: var(--s-2);
-      letter-spacing: -0.015em;
-      font-variation-settings: 'opsz' 24, 'wght' 600;
-    }
-    .tile p {
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--espresso-70);
-    }
-
-    /* ------- NOT LIST ------- */
-    .not-list { list-style: none; }
-    .not-item {
-      display: flex;
-      gap: var(--s-4);
-      padding: var(--s-5) 0;
-      border-bottom: 1px solid var(--espresso-20);
-      align-items: baseline;
-    }
-    .not-item:first-child { border-top: 1px solid var(--espresso-20); }
-    .not-num {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 22px;
-      color: var(--amber-hover);
-      min-width: 32px;
-      font-variation-settings: 'opsz' 144;
-    }
-    .not-text {
-      font-size: 18px;
-      line-height: 1.5;
-      color: var(--espresso-70);
-    }
-    .not-text strong { font-weight: 600; }
-
-    /* ------- EARLY LIST ------- */
-    .early {
-      background: var(--milk-foam);
-    }
-    .early-inner {
-      max-width: 620px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .early h2 { text-align: center; }
-    .early p {
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--espresso-70);
-      margin-top: var(--s-5);
-      margin-bottom: var(--s-7);
-    }
-    .early-form {
-      display: flex;
-      gap: var(--s-3);
-      max-width: 460px;
-      margin: 0 auto;
-    }
-    @media (max-width: 500px) {
-      .early-form { flex-direction: column; }
-    }
-    .input {
-      flex: 1;
-      height: 52px;
-      padding: 0 18px;
-      background: var(--porcelain);
-      border: 1.5px solid var(--espresso-20);
-      border-radius: var(--r-md);
-      font-family: var(--font-body);
-      font-size: 16px;
-      color: var(--espresso-70);
-      transition: all var(--dur-fast) var(--ease);
-    }
-    .input::placeholder { color: var(--espresso-40); }
-    .input:focus {
-      outline: none;
-      border-color: var(--amber);
-      box-shadow: 0 0 0 3px rgba(200, 155, 91, 0.15);
-    }
-    .early-status {
-      font-size: 14px;
-      font-weight: 500;
-      margin-top: var(--s-4);
-      min-height: 20px;
-      opacity: 0;
-      transition: opacity var(--dur-fast, 180ms) ease;
-    }
-    .early-status.visible { opacity: 1; }
-    .early-status.success { color: #2F6B3F; }
-    .early-status.error { color: #B4231F; }
-    .input:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn:disabled { opacity: 0.7; cursor: wait; }
-    .early-fine {
-      font-size: 13px;
-      color: var(--espresso-40);
-      margin-top: var(--s-4);
-    }
-
-    /* ------- FOOTER ------- */
-    .footer {
-      padding: var(--s-8) 0 var(--s-7);
-      border-top: 1px solid var(--espresso-20);
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: var(--s-6);
-    }
-    .footer-brand .wordmark { font-size: 20px; margin-bottom: var(--s-2); }
-    .footer-brand .dedication {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-style: italic;
-      color: var(--espresso-70);
-      font-size: 16px;
-      letter-spacing: -0.005em;
-      margin-top: 4px;
-    }
-    .footer-links {
-      display: flex;
-      gap: var(--s-6);
-      font-size: 14px;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      color: var(--espresso-70);
-      transition: color var(--dur-fast) var(--ease);
-    }
-    .footer-links a:hover { color: var(--espresso); }
-    .footer-fine {
-      margin-top: var(--s-7);
-      padding-top: var(--s-5);
-      border-top: 1px solid var(--espresso-20);
-      font-size: 12px;
-      color: var(--espresso-40);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--s-3);
-    }
-
-    /* ------- FADE-IN ANIMATION ------- */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    ::selection { background: var(--amber-soft); color: var(--espresso); }
-  </style>
+<link rel="canonical" href="https://cappuccino.pet/">
+<meta property="og:site_name" content="Cappuccino">
+<meta property="og:title" content="Cappuccino | Vet-reviewed dog health &amp; lifestyle guides">
+<meta property="og:description" content="Clear, vet-reviewed answers on dog vaccines, nutrition, senior care, boarding, breeds and gear, from Cappuccino.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cappuccino.pet/">
+<meta property="og:image" content="https://cappuccino.pet/Images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c14d089b5d454776a1342657e92c1aa4"}'></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Cappuccino", "url": "https://cappuccino.pet"}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<button class="icon-btn search-btn" aria-label="Search" aria-controls="search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<nav class="nav" aria-label="Primary left"><a href="health-care.html">Health & Care</a><a href="nutrition.html">Nutrition</a><a href="lifestyle.html">Lifestyle</a></nav>
+<a class="logo" href="index.html" aria-label="Cappuccino home">Cappuccino</a>
+<nav class="nav right" aria-label="Primary right"><a href="breeds.html">Breeds</a><a href="shopping-guide.html">Shopping Guide</a><a href="about.html">About</a></nav>
+<button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+<div class="search-panel" id="search-panel" hidden><div class="wrap"><label class="sr" for="q">Search Cappuccino</label><input id="q" type="search" placeholder="Search articles, e.g. vaccines, senior, allergy" autocomplete="off"><ul class="results" aria-live="polite"></ul></div></div>
+<nav class="mobile-nav" id="mnav" aria-label="Mobile"><a href="health-care.html">Health & Care</a><a href="nutrition.html">Nutrition</a><a href="lifestyle.html">Lifestyle</a><a href="breeds.html">Breeds</a><a href="shopping-guide.html">Shopping Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main id="main">
+<section class="hero" style="background-image:url('Images/hero-field.jpg');background-position:65% center" role="img" aria-label="A smiling woman hugging a border collie in a sunlit field">
+<div class="wrap"><div class="copy">
+<p class="kicker">Featured story</p>
+<h1>The Dog Health Journal <span>Your Vet Will Thank You For</span></h1>
+<p>Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track.</p>
+<a class="btn" href="dog-health-journal.html">Read the post →</a>
+</div></div></section>
 
-  <!-- ============ NAV ============ -->
-  <nav class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="index.html" class="wordmark" aria-label="Cappuccino home">Cappuccino</a>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-links" id="navLinks">
-        <a href="#how">How it works</a>
-        <a href="#watch">What we watch</a>
-        <a href="about.html">About</a>
-        <a href="#early" class="btn btn-ghost btn-sm">Join the early list</a>
-      </div>
-    </div>
-  </nav>
+<section class="band"><div class="wrap">
+<div class="section-head"><div><h2>Start here</h2><p>Our launch guides: the essentials every dog owner asks about.</p></div><a class="btn dark" href="health-care.html">All Health &amp; Care</a></div>
+<div class="grid"><a class="card" href="dog-vaccine-schedule.html"><img src="Images/vaccines.jpg" alt="A person holding a white dog&#x27;s paw in a grassy park" loading="lazy" width="1600" height="1067">
+<div class="body"><span class="tag">Health & Care</span><h3>Dog Vaccine Schedule, Explained: Puppies, Adults, and Seniors</h3><p>Core versus lifestyle vaccines, why puppies need a series, and how often adult dogs need boosters, in plain English.</p><span class="meta">9 min read · <span class="pill">Awaiting vet review</span></span></div></a><a class="card" href="dog-health-journal.html"><img src="Images/journal.jpg" alt="An open notebook beside a cappuccino and a pastry on a linen bed cover" loading="lazy" width="1600" height="1067">
+<div class="body"><span class="tag">Health & Care</span><h3>How to Keep a Dog Health Journal (and Why Your Vet Will Thank You)</h3><p>Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track.</p><span class="meta">8 min read · <span class="pill">Awaiting vet review</span></span></div></a><a class="card" href="dog-food-allergy-vs-intolerance.html"><img src="Images/food-allergy.jpg" alt="A brown dog eating kibble from a white bowl" loading="lazy" width="1600" height="1067">
+<div class="body"><span class="tag">Nutrition</span><h3>Dog Food Allergy vs. Food Intolerance: What’s the Difference?</h3><p>One involves the immune system and often shows up as itchy skin. The other usually upsets the stomach. Here’s how vets tell them apart.</p><span class="meta">8 min read · <span class="pill">Awaiting vet review</span></span></div></a><a class="card" href="prepare-dog-for-boarding-daycare.html"><img src="Images/boarding.jpg" alt="Two retrievers playing tug with a toy on green grass" loading="lazy" width="1600" height="1067">
+<div class="body"><span class="tag">Lifestyle</span><h3>How to Prepare Your Dog for Boarding or Daycare</h3><p>Vaccines to schedule early, the trial day most owners skip, and a packing list that makes drop-off calm for everyone.</p><span class="meta">8 min read · <span class="pill">Awaiting vet review</span></span></div></a><a class="card" href="senior-dog-care-basics.html"><img src="Images/senior.jpg" alt="An older black and white dog looking up at the camera" loading="lazy" width="1600" height="1067">
+<div class="body"><span class="tag">Health & Care</span><h3>Senior Dog Basics: When Your Dog Becomes a Senior and What Changes</h3><p>Big dogs can be seniors at 7, small dogs closer to 12. Here’s what to watch for, what to ask your vet, and easy changes at home.</p><span class="meta">9 min read · <span class="pill">Awaiting vet review</span></span></div></a></div>
+</div></section>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="fade-in">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> Pet Health Monitoring Platform</span>
-        <h1>Between vet visits,<br>a lot can go quiet.<span class="serif">Cappuccino keeps watching.</span></h1>
-        <p class="subhead">
-          Cappuccino reads your dog's records, watches the health pattern between vet visits, and sends a warm monthly briefing — so the slow-moving numbers never become the sudden diagnosis.
-        </p>
-        <div class="hero-ctas">
-          <a href="#early" class="btn btn-primary">Join the early list</a>
-          <a href="#how" class="btn btn-ghost">See how it works</a>
-        </div>
-      </div>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="section-head"><h2>Explore Cappuccino</h2></div>
+<div class="cats"><a class="cat" href="health-care.html"><img src="Images/hub-health.jpg" alt="" loading="lazy"><span>Health & Care<small>Vaccines, check-ups, senior care</small></span></a><a class="cat" href="nutrition.html"><img src="Images/hub-nutrition.jpg" alt="" loading="lazy"><span>Nutrition<small>Labels, allergies, healthy weight</small></span></a><a class="cat" href="lifestyle.html"><img src="Images/hub-lifestyle.jpg" alt="" loading="lazy"><span>Lifestyle<small>Daycare, boarding, travel</small></span></a><a class="cat" href="breeds.html"><img src="Images/hub-breeds.jpg" alt="" loading="lazy"><span>Breeds<small>Breed-by-breed health guides</small></span></a><a class="cat" href="shopping-guide.html"><img src="Images/hub-shopping.jpg" alt="" loading="lazy"><span>Shopping Guide<small>Gear picked for safety and fit</small></span></a></div>
+</div></section>
 
-      <div class="hero-visual fade-in">
-        <div class="device" role="img" aria-label="Preview of a Cappuccino monthly briefing for Luna showing weight, ALT, and BUN trends with a healthy status">
-          <div class="device-header">
-            <div class="avatar">L</div>
-            <div class="device-header-text">
-              <div class="name">Luna</div>
-              <div class="meta">May briefing · 6 yr · Border Collie</div>
-            </div>
-            <div class="status-chip"><span class="status-dot"></span> Healthy</div>
-          </div>
+<section class="band green"><div class="wrap split">
+<div><h2>Written plainly. Reviewed by vets.</h2>
+<ul class="checks">
+<li>Every health article is reviewed by a licensed veterinarian before we mark it vet-reviewed</li>
+<li>Sources from veterinary guidelines and peer-reviewed research, linked in every article</li>
+<li>A “When to call your vet” box in every health guide. We inform; we never diagnose.</li>
+<li>Honest product picks, with no supplements or health-claim products, ever</li>
+</ul>
+<p class="fine"><a href="editorial-policy.html">Read our Editorial Policy</a></p></div>
+<img src="Images/vaccines.jpg" alt="" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover" loading="lazy">
+</div></section>
 
-          <div class="metric-row">
-            <span class="metric-label">Weight</span>
-            <span><span class="metric-value">27.9 kg</span><span class="metric-delta down">↓ 1.8%</span></span>
-          </div>
-          <div class="metric-row">
-            <span class="metric-label">ALT</span>
-            <span><span class="metric-value">82 U/L</span><span class="metric-delta up">↑ 26%</span></span>
-          </div>
-          <div class="metric-row">
-            <span class="metric-label">BUN</span>
-            <span><span class="metric-value">19 mg/dL</span><span class="metric-delta">stable</span></span>
-          </div>
-          <div class="metric-row">
-            <span class="metric-label">SDMA</span>
-            <span><span class="metric-value">14 µg/dL</span><span class="metric-delta">at threshold</span></span>
-          </div>
-
-          <div class="device-note">
-            <span>Luna's ALT moved from 65 to 82 U/L over the last 3 months — still in range.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHY (Leo section) ============ -->
-  <section class="section why">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-eyebrow">Why we built this</div>
-      </div>
-      <div class="why-content fade-in">
-        <p>Leo Cappuccino was a bundle of energy and the gentlest, sweetest soul I've ever known. He greeted every human like an old friend, trusted most dogs, ran full-tilt at life. We did what most people do — took him to the vet once a year, watched him grow up, celebrated his birthdays, told ourselves he'd be with us forever. He was healthy. He was happy. He was ours.</p>
-        <p>Then, in the space of a single visit, that whole life came apart. Osteosarcoma. An aggressive, unforgiving bone cancer that gave us months where we thought we had years. We dove in — read every paper, chased every treatment, called every specialist at every hour we could reach one. We were racing a clock that had almost already run out, and we knew it. Leo turned eight. A few weeks later, he was gone. <em>He took his last breath in my arms.</em></p>
-        <p>Cappuccino exists because of him — this platform carries his full name, Leo Cappuccino. Between the annual vet visit and the emergency room visit lives a long, quiet middle — where small changes accumulate, where numbers shift a little each month, where the difference between catching something early and catching it too late is often decided in silence. Leo deserved someone paying attention in that middle. Every dog does. I built Cappuccino so more dogs can live longer, happier lives — because that is what a soul as gentle as his would have wanted. It's what I wanted, too. And now I want it for your dog.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="section" id="how">
-    <div class="container">
-      <div class="section-head fade-in">
-        <div class="section-eyebrow">How it works</div>
-        <h2>Three steps.<br/>Then Cappuccino does the rest.</h2>
-      </div>
-      <div class="steps">
-        <div class="step fade-in">
-          <div class="step-num">1</div>
-          <h3>Bring the records home.</h3>
-          <p>Drag in lab reports, vaccine records, vet summaries — PDFs, photos, phone scans. Everything lives in one place, per dog, forever.</p>
-        </div>
-        <div class="step fade-in">
-          <div class="step-num">2</div>
-          <h3>We read. We remember.</h3>
-          <p>Every report gets read, every value gets pulled out and tracked over time — quietly, in the background, for as long as you're a Cappuccino member.</p>
-        </div>
-        <div class="step fade-in">
-          <div class="step-num">3</div>
-          <h3>A warm briefing every month.</h3>
-          <p>On the first, you get a plain-English report: what's new, what changed, what's worth asking about. Honest, specific, never alarming.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WATCH TILES ============ -->
-  <section class="section watch" id="watch">
-    <div class="container">
-      <div class="section-head fade-in">
-        <div class="section-eyebrow">What Cappuccino watches</div>
-        <h2>The quiet things that matter most.</h2>
-        <p class="section-lede">Not just what your vet flagged this visit — the slow-moving numbers between visits that shape a dog's next few years.</p>
-      </div>
-
-      <div class="tiles">
-        <div class="tile fade-in">
-          <div class="tile-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Every lab value, every time.</h3>
-            <p>CBC, chemistry, urinalysis, fecal, thyroid, SDMA — all read, normalized, and tracked across every panel your dog has ever had.</p>
-          </div>
-        </div>
-
-        <div class="tile fade-in">
-          <div class="tile-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Month-over-month deltas.</h3>
-            <p>So you see the creep as it happens — ALT climbing 8% over three months, laid out clearly, month by month.</p>
-          </div>
-        </div>
-
-        <div class="tile fade-in">
-          <div class="tile-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s-8-5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-8 11-8 11h-2z" transform="translate(0 -1)"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Every value, even the quiet ones.</h3>
-            <p>Albumin, B12, iron, magnesium — tracked every time, even when nothing's flagged. Nothing gets skipped just because it's technically in range.</p>
-          </div>
-        </div>
-
-        <div class="tile fade-in">
-          <div class="tile-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v6"/><path d="M4.93 10.93l4.24 4.24"/><path d="M2 18h6"/><path d="M14.83 14.83l4.24 4.24"/><path d="M18 12h4"/><circle cx="12" cy="14" r="4"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Vaccine &amp; screening cadence.</h3>
-            <p>What's due, what's overdue, what your breed needs. Built to the AAHA canine guidelines and updated as they change.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHAT WE'RE NOT ============ -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head fade-in">
-        <div class="section-eyebrow">Where we draw the line</div>
-        <h2>What Cappuccino is not.</h2>
-        <p class="section-lede">We believe in being direct about this.</p>
-      </div>
-      <ul class="not-list fade-in" style="max-width: 720px;">
-        <li class="not-item">
-          <span class="not-num">1</span>
-          <span class="not-text">Cappuccino is <strong>not a diagnosis</strong>. We surface patterns; your vet makes calls.</span>
-        </li>
-        <li class="not-item">
-          <span class="not-num">2</span>
-          <span class="not-text">Cappuccino is <strong>not a replacement for your vet</strong>. We make you a better partner in that room.</span>
-        </li>
-        <li class="not-item">
-          <span class="not-num">3</span>
-          <span class="not-text">Cappuccino is <strong>not an alarm system</strong>. We're a calm daily ritual, not a notification firehose.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ EARLY LIST ============ -->
-  <section class="section early" id="early">
-    <div class="container">
-      <div class="early-inner fade-in">
-        <div class="section-eyebrow">For the early list</div>
-        <h2>We're building quietly.<br/>You can be first in line.</h2>
-        <p>
-          Cappuccino is in private build right now — no public launch, no marketing noise. If you'd like to be among the first dog parents to try it, leave your email. We'll write the moment it's ready for your dog.
-        </p>
-        <form class="early-form" id="earlyForm" novalidate>
-          <input
-            class="input"
-            type="email"
-            id="earlyEmail"
-            name="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            required
-            aria-label="Email address"
-            aria-describedby="earlyStatus"
-          />
-          <!-- Honeypot: hidden from humans, bots fill it. Formspree discards those. -->
-          <input type="text" name="_gotcha" id="earlyGotcha" tabindex="-1" autocomplete="off"
-                 aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
-          <button class="btn btn-primary" type="submit" id="earlyBtn">Save me a spot</button>
-        </form>
-        <p class="early-status" id="earlyStatus" role="status" aria-live="polite"></p>
-        <p class="early-fine">We'll only email you about Cappuccino. No partners, no spam, ever.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a href="index.html" class="wordmark">Cappuccino</a>
-          <div class="dedication">For Leo Cappuccino, Feb 2018 – Mar 2026.</div>
-        </div>
-        <div class="footer-links">
-          <a href="about.html">About</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="contact.html">Contact</a>
-          <a href="https://instagram.com/cappuccinopet" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-      <div class="footer-fine">
-        <span>Cappuccino™ · Copyright © 2026 Faye Livia. All rights reserved. Informational only — not veterinary advice.</span>
-        <span>cappuccino.pet</span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Sticky nav shadow
-    const nav = document.getElementById('nav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Mobile hamburger menu
-    const hamburgerBtn = document.getElementById('hamburgerBtn');
-    const navLinks = document.getElementById('navLinks');
-    hamburgerBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      hamburgerBtn.classList.toggle('open', isOpen);
-      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        hamburgerBtn.classList.remove('open');
-        hamburgerBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Fade-in on intersect
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
-
-    /* ------------------------------------------------------------------
-       Waitlist signup
-       ------------------------------------------------------------------
-       SET THIS BEFORE DEPLOY. Create a form at https://formspree.io
-       (free tier) and paste your endpoint below. Any endpoint that accepts
-       a JSON POST works — Formspree, Buttondown, ConvertKit, or a Supabase
-       edge function.
-
-       If this is left unconfigured the form fails visibly and tells the
-       user to email instead. It must never claim success without saving.
-    ------------------------------------------------------------------ */
-    const WAITLIST_ENDPOINT = 'https://formspree.io/f/xoeaaovq';
-    const FALLBACK_EMAIL = 'hello@cappuccino.pet';
-
-    const earlyForm = document.getElementById('earlyForm');
-    const earlyEmail = document.getElementById('earlyEmail');
-    const earlyBtn = document.getElementById('earlyBtn');
-    const earlyStatus = document.getElementById('earlyStatus');
-
-    function setStatus(message, kind) {
-      earlyStatus.textContent = message;
-      earlyStatus.className = 'early-status visible' + (kind ? ' ' + kind : '');
-    }
-
-    earlyForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const email = earlyEmail.value.trim();
-
-      if (!email || !earlyEmail.checkValidity()) {
-        setStatus('That email doesn’t look right — mind checking it?', 'error');
-        earlyEmail.focus();
-        return;
-      }
-
-      if (WAITLIST_ENDPOINT.includes('REPLACE_WITH')) {
-        setStatus('Our signup form isn’t connected yet. Please email ' + FALLBACK_EMAIL + ' and we’ll add you by hand.', 'error');
-        return;
-      }
-
-      earlyBtn.disabled = true;
-      earlyEmail.disabled = true;
-      earlyBtn.textContent = 'Saving…';
-      setStatus('', '');
-
-      try {
-        const res = await fetch(WAITLIST_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            email: email,
-            source: 'landing_early_list',
-            _gotcha: document.getElementById('earlyGotcha').value
-          })
-        });
-
-        if (!res.ok) throw new Error('Request failed with status ' + res.status);
-
-        earlyBtn.textContent = 'You’re on the list';
-        earlyBtn.style.background = 'var(--sage)';
-        setStatus('Thank you — we’ll write when it’s ready for your dog.', 'success');
-      } catch (err) {
-        earlyBtn.disabled = false;
-        earlyEmail.disabled = false;
-        earlyBtn.textContent = 'Save me a spot';
-        setStatus('Something went wrong on our end. Please try again, or email ' + FALLBACK_EMAIL + '.', 'error');
-      }
-    });
-  </script>
-  <!-- Cloudflare Web Analytics — privacy-preserving, no cookies, no consent banner needed. -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "c14d089b5d454776a1342657e92c1aa4"}'></script>
+<section class="band" id="waitlist"><div class="wrap split">
+<img src="Images/journal.jpg" alt="" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover" loading="lazy">
+<div><p class="tag">Coming 2027</p><h2>A free health journal for your dog</h2>
+<p>Keep vaccines, medications, food likes and allergies, behavior notes, and boarding records in one tidy place, ready to share with your vet or sitter. It organizes your notes; it doesn’t diagnose.</p>
+<form class="form" data-endpoint="https://formspree.io/f/xoeaaovq" style="max-width:none">
+<div class="signup" style="margin-top:0"><input type="email" name="email" placeholder="Your email" aria-label="Email" required style="background:var(--paper);color:var(--ink);border-color:var(--line)"><button class="btn dark" type="submit">Join the waitlist</button></div>
+<input type="hidden" name="list" value="journal-waitlist"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<p class="form-status" role="status"></p></form>
+<p class="meta">We’ll only email you about the journal. <a href="privacy-policy.html">Privacy Policy</a>.</p>
+</div></div></section>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="index.html">Cappuccino</a><p>Clear, vet-reviewed answers for everyday dog health, care, and living well together.</p></div>
+<div><h4>Read</h4><ul><li><a href="health-care.html">Health &amp; Care</a></li><li><a href="nutrition.html">Nutrition</a></li><li><a href="lifestyle.html">Lifestyle</a></li><li><a href="breeds.html">Breeds</a></li><li><a href="shopping-guide.html">Shopping Guide</a></li></ul></div>
+<div><h4>About</h4><ul><li><a href="about.html">About Cappuccino</a></li><li><a href="editorial-policy.html">Editorial Policy</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="medical-disclaimer.html">Medical Disclaimer</a></li></ul></div>
+</div>
+<div class="foot-disc">
+<p>Cappuccino is reader-supported. Some links are affiliate links, and we may earn a commission at no extra cost to you. <a href="affiliate-disclosure.html">Learn more</a>.</p>
+<p>Content is for general information only and is not a substitute for advice from your veterinarian. In an emergency, contact your vet or nearest emergency animal hospital.</p>
+<p>© 2027 Cappuccino. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+{
+const IDX=[{"t": "How to Keep a Dog Health Journal (and Why Your Vet Will Thank You)", "u": "dog-health-journal.html", "c": "Health & Care", "k": "Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track. A journal records your dog’s normal, so changes stand out early. Track five basics: weight, appetite, water, stool, and energy. Add sleeping breathing rate for seniors and dogs with heart concerns. Log every food change, medication, vaccine, and boarding stay with dates. Bring it to every vet visit. Patterns with dates help your vet more than memory. \n Dogs can’t tell us when something feels different. They show it in small ways: half a bowl left at dinner, an extra trip to the water dish, a slower climb up the stairs. One day, these things are easy to miss. Over three weeks they form a pattern, and patterns are what your veterinarian needs. \n A dog health journal is simply a dated record of your dog’s normal and of anything that changes. It doesn’t replace a vet. It makes every vet visit more useful. \n\n Why a journal helps \n \n  It defines “normal.”  You can’t notice a change in thirst if you never knew how much your dog usually drinks. \n  Memory is unreliable.  “When did the scratching start?” is hard to answer in an exam room. A dated note answers it in seconds. \n  It connects causes.  New treats on Monday, soft stool on Wednesday. Written down, the link is obvious. \n  It travels.  Boarding staff, pet sitters, and emergency clinics all work better with a one-page summary. \n \n\n Start with a one-page baseline \n Write this once, then update it when something changes. \n  \n  Baseline item  What to write down  \n  Basics  Name, breed or mix, date of birth (or estimated age), sex, spayed or neutered, microchip number  \n  Weight  Current weight and date. Weigh on the same scale each time.  \n  Food  Brand, formula, amount per meal, meals per day, treats and chews  \n  Medications and preventives  Name, dose, schedule, prescribing vet, start date  \n  Vaccines  Each vaccine, date given, and due date (copy from your vet’s records)  \n"}, {"t": "Dog Vaccine Schedule, Explained: Puppies, Adults, and Seniors", "u": "dog-vaccine-schedule.html", "c": "Health & Care", "k": "Core versus lifestyle vaccines, why puppies need a series, and how often adult dogs need boosters, in plain English. Core vaccines are recommended for every dog. Lifestyle (noncore) vaccines depend on where your dog lives and what it does. Puppies get a series of shots a few weeks apart, finishing at 16 weeks or older. After the first-year booster, many core vaccines are given every three years. Others, like leptospirosis, are yearly. Your vet tailors the schedule to your dog. This guide helps you ask good questions. \n Vaccines are one of the simplest, most effective ways to protect your dog. The schedule can still feel confusing: some shots are yearly, some every three years, and boarding facilities ask for others. This guide explains how it fits together so you can have a clear conversation with your vet. \n\n Core and lifestyle vaccines \n The American Animal Hospital Association (AAHA) publishes vaccination guidelines that many US veterinarians follow. They sort vaccines into two groups. \n  Core vaccines  are recommended for every dog because the diseases are widespread, serious, or can spread to people: \n \n  Distemper  \n  Adenovirus  (protects against infectious canine hepatitis) \n  Parvovirus  \n  Parainfluenza  (often included in the same combination shot) \n  Rabies  (also required by law in most of the US) \n  Leptospirosis , which AAHA added as a recommended core vaccine for all dogs in its 2024 update \n \n Distemper, adenovirus, parvovirus, and parainfluenza are usually given together in one combination shot. You may see it written as DAPP, DHPP, or DA2PP on your records. \n  Lifestyle (noncore) vaccines  depend on your dog’s risk: \n \n  Bordetella  (a common cause of “kennel cough”): often required for boarding, daycare, grooming, and training classes \n  Canine influenza:  for dogs in group settings or areas with outbreaks \n  Lyme disease:  for dogs in areas where Lyme-carrying ticks are common \n  Rattlesnake toxoid:  considered in some regions \n \n\n Why puppies need a series of shots \n"}, {"t": "Dog Food Allergy vs. Food Intolerance: What’s the Difference?", "u": "dog-food-allergy-vs-intolerance.html", "c": "Nutrition", "k": "One involves the immune system and often shows up as itchy skin. The other usually upsets the stomach. Here’s how vets tell them apart. A food allergy is an immune reaction. A food intolerance is not. Food allergies in dogs often show up as itchy skin, paws, and ears, or as repeat ear infections. The most commonly reported triggers are proteins such as beef, dairy, and chicken, not grains. The reliable way to diagnose a food allergy is a vet-guided elimination diet. Blood, saliva, and hair tests are not reliable. \n “My dog is allergic to chicken” is one of the most common things owners say, and sometimes it’s true. Often, though, what’s happening is something different, and the difference changes what you should do next. \n\n The short answer \n  \n    Food allergy  Food intolerance  \n  What’s happening  The immune system overreacts to an ingredient, usually a protein  The gut has trouble with a food. The immune system isn’t involved.  \n  Typical signs  Itchy skin, licking or chewing paws, ear infections, sometimes stomach upset  Gas, loose stool, vomiting, belly discomfort  \n  Amount needed  Even small amounts can trigger it  Often depends on how much was eaten  \n  Common examples  Beef, dairy, chicken, wheat  Rich or fatty food, sudden diet changes, dairy  \n  \n\n What a food allergy looks like \n Vets call it a cutaneous adverse food reaction, because in dogs it most often shows up in the skin. Common signs include: \n \n Itching that doesn’t follow the seasons \n Licking or chewing the paws \n Itchy ears or ear infections that keep coming back \n Itching around the face, armpits, belly, or rear \n Sometimes, loose stool or more frequent bowel movements \n \n Many other conditions cause the same signs, including environmental allergies (pollen, dust mites), fleas, and skin infections. That overlap is why food allergy can’t be confirmed by symptoms alone. \n\n The most common triggers \n A 2016 review of published studies, in  BMC Veterinary Research , found that the food allergens reported most ofte"}, {"t": "How to Prepare Your Dog for Boarding or Daycare", "u": "prepare-dog-for-boarding-daycare.html", "c": "Lifestyle", "k": "Vaccines to schedule early, the trial day most owners skip, and a packing list that makes drop-off calm for everyone. Book vaccines two or more weeks before the stay. Many facilities require rabies, DAPP, and Bordetella. Do a trial day or overnight first, especially for a first stay. Pack your dog’s own food, pre-portioned, to avoid a sudden diet change. Watch for coughing in the two weeks after pickup. \n A good boarding stay or daycare day starts weeks before drop-off. A little preparation means fewer surprises at check-in, a calmer dog, and less worry for you. \n\n Three to four weeks before \n Check vaccine requirements \n Each facility sets its own rules, so ask for their list in writing. Most require some or all of: \n \n  Rabies  \n  DAPP or DHPP  (the distemper and parvovirus combination shot) \n  Bordetella  (for kennel cough) \n Sometimes  canine influenza , a recent fecal test, and proof of flea and tick prevention \n \n Many facilities want vaccines given a week or more before the first visit so they have time to work. Canine influenza needs two doses a few weeks apart. Book your vet appointment early. Our  vaccine guide  explains what each one does. \n Tour the facility \n Ask to see where dogs sleep and play. Questions worth asking: \n \n How are dogs grouped by size and play style? \n What is the staff-to-dog ratio during group play? \n Is someone on site overnight? \n Which vet do you use in an emergency, and how will you reach me? \n Can you give medications, and how do you record them? \n \n\n One to two weeks before \n Do a trial run \n Most good daycares require a temperament evaluation. For boarding, a half-day or single overnight before a long trip lets your dog learn that you come back. It also lets staff learn your dog. \n Update ID \n Make sure the microchip is registered with your current phone number, and that your dog’s collar tag is readable. \n Write a one-page care sheet "}, {"t": "Senior Dog Basics: When Your Dog Becomes a Senior and What Changes", "u": "senior-dog-care-basics.html", "c": "Health & Care", "k": "Big dogs can be seniors at 7, small dogs closer to 12. Here’s what to watch for, what to ask your vet, and easy changes at home. AAHA defines a senior dog as one in the last 25% of its expected lifespan, so the age depends on size and breed. Senior dogs should see the vet about every six months, even if they seem healthy. Watch for changes in thirst, weight, mobility, sleep, and behavior. They’re often the first signs of a problem. Small changes at home, like rugs, ramps, and night lights, make a big difference. \n “Old age is not a disease” is a saying among vets. Getting older does bring changes, though, and catching them early often means more good years. Here’s how to know when your dog has become a senior and what to do about it. \n\n When is a dog a senior? \n There’s no single birthday. AAHA defines a senior dog as one in the last 25% of its estimated lifespan. Because smaller dogs tend to live longer: \n \n  Small breeds  may not be seniors until around 12 years old. \n  Large and giant breeds  can reach senior status as early as 7 to 8. \n \n Mixed breeds fall somewhere in between. Your vet can help you place your dog. \n\n Vet visits: twice a year \n AAHA recommends that senior dogs see their veterinarian every six months, even when they look healthy. Dogs age faster than we do, so six months can bring real change. A senior visit usually includes: \n \n A nose-to-tail physical exam, including a look at teeth and gums \n Weight and body condition \n Lab work such as blood and urine tests, which can find problems before signs show \n Questions about mobility, behavior, sleep, appetite, and thirst \n Parasite prevention, testing, and vaccines \n \n Bring notes. Your observations at home are some of the most useful information your vet gets. A  dog health journal  makes this easy. \n\n Common changes to watch for \n Stiffness and mobility \n Arthritis is one of the most common conditions in older dogs, and early treatment can help. Watch for slowness getting up, hesitating at stairs or the car, laggin"}, {"t": "Health & Care", "u": "health-care.html", "c": "Section", "k": "Vaccines, check-ups, senior care, and the everyday signs worth noticing. Every article is written to be reviewed by a veterinarian before it is marked vet-reviewed."}, {"t": "Nutrition", "u": "nutrition.html", "c": "Section", "k": "Food labels, allergies, weight, and feeding at every life stage, explained without fads or miracle claims."}, {"t": "Lifestyle", "u": "lifestyle.html", "c": "Section", "k": "Daycare, boarding, travel, routines, and the small rituals of a good life with a dog."}, {"t": "Breeds", "u": "breeds.html", "c": "Section", "k": "Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet."}, {"t": "Shopping Guide", "u": "shopping-guide.html", "c": "Section", "k": "Practical gear picks chosen for safety, fit, and durability. We never recommend supplements or medications with health claims."}, {"t": "About Cappuccino", "u": "about.html", "c": "About", "k": "About Cappuccino"}, {"t": "Editorial Policy", "u": "editorial-policy.html", "c": "About", "k": "Editorial Policy"}, {"t": "Privacy Policy", "u": "privacy-policy.html", "c": "About", "k": "Privacy Policy"}, {"t": "Affiliate Disclosure", "u": "affiliate-disclosure.html", "c": "About", "k": "Affiliate Disclosure"}, {"t": "Medical Disclaimer", "u": "medical-disclaimer.html", "c": "About", "k": "Medical Disclaimer"}, {"t": "Contact", "u": "contact.html", "c": "About", "k": "Contact"}];
+const b=document.querySelector('.menu-btn'),m=document.getElementById('mnav'),sb=document.querySelector('.search-btn'),sp=document.getElementById('search-panel'),q=document.getElementById('q'),ul=sp&&sp.querySelector('.results');
+const closeMenu=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')};
+const closeSearch=()=>{sp.hidden=true;sb.setAttribute('aria-expanded','false')};
+if(b&&m)b.addEventListener('click',()=>{closeSearch();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const render=()=>{const t=q.value.trim().toLowerCase();if(!t){ul.innerHTML='';return}
+ const words=t.split(/\s+/);const hits=IDX.map(r=>{const h=(r.t+' '+r.k).toLowerCase();let s=0;for(const w of words){if(r.t.toLowerCase().includes(w))s+=3;else if(h.includes(w))s+=1;else return null}return [s,r]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,8);
+ ul.innerHTML=hits.length?hits.map(([,r])=>`<li><a href="${esc(r.u)}"><span class="tag">${esc(r.c)}</span>${esc(r.t)}</a></li>`).join(''):'<li class="none">No matches yet. Try “vaccine”, “senior”, or “food”.</li>'};
+if(sb&&sp){sb.addEventListener('click',()=>{closeMenu();sp.hidden=!sp.hidden;sb.setAttribute('aria-expanded',!sp.hidden);if(!sp.hidden)q.focus()});
+ q.addEventListener('input',render);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeMenu()}})}
+for(const f of document.querySelectorAll('form[data-endpoint]')){
+ f.addEventListener('submit',async e=>{e.preventDefault();const s=f.querySelector('.form-status');const ep=f.dataset.endpoint;
+  if(!ep){s.textContent='Thanks! Our form is being set up. Please email us at hello@cappuccino.pet for now.';return}
+  try{const r=await fetch(ep,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+   s.textContent=r.ok?'Thank you! We got it.':'Something went wrong. Please email hello@cappuccino.pet.';if(r.ok)f.reset()}
+  catch(err){s.textContent='Something went wrong. Please email hello@cappuccino.pet.'}});
+}
+}
+</script>
 </body>
 </html>
