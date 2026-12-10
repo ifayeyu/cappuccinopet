@@ -2,11 +2,11 @@
 VOICE: warm, trustworthy pet-health editorial — magazine calm, vet-clinic clarity
 IDEA: a café menu board meets a vet's chart — forest-green board, foam-cream page
 PICTURE: full-bleed golden-hour dog photography; one big story per screen
-COLOUR/TYPE: forest #254144 + chartreuse #e6f59a accent + foam #f7f4ec; Baloo 2 display, Lato UI/body
+COLOUR/TYPE: forest #003600 + chartreuse #e6f59a accent + foam #f7f4ec; Baloo 2 display, Lato UI/body
 LAYOUT: centered-logo split nav, 1200px content, 720px reading column, full-width bands
 */
 :root{color-scheme:light dark;
---forest:#254144;--forest-2:#34595d;--lime:#e6f59a;--foam:light-dark(#f7f4ec,#141a11);
+--forest:#003600;--forest-2:#0f4d0f;--lime:#e6f59a;--foam:light-dark(#f7f4ec,#141a11);
 --paper:light-dark(#ffffff,#1b2317);--ink:light-dark(#1f2419,#ecefe4);--muted:light-dark(#5b6352,#a9b19c);
 --line:light-dark(#e3e0d4,#2f3a29);--crema:#c79a62;--alert-bg:light-dark(#fff6e0,#2c2614);--alert-line:#d99a1e;
 --note-bg:light-dark(#eef5e6,#1f2b19)}
@@ -52,7 +52,7 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 
 /* hero */
 .hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:center;color:#fff;background:#3b3a22 center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,28,.62) 0%,rgba(14,26,28,.25) 55%,rgba(14,26,28,0) 80%)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,0,.62) 0%,rgba(0,26,0,.25) 55%,rgba(0,26,0,0) 80%)}
 .hero .wrap{position:relative;width:100%}
 .hero .copy{max-width:600px}
 .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.9;margin:0 0 14px}
@@ -84,7 +84,7 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cat{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none;display:flex;align-items:end;padding:18px}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,26,28,.75),rgba(14,26,28,0) 60%)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,26,0,.75),rgba(0,26,0,0) 60%)}
 .cat span{position:relative;z-index:1;font-family:"Baloo 2",system-ui,sans-serif;font-size:24px;font-weight:700;line-height:1.1}
 .cat small{display:block;font-family:"Lato",system-ui,sans-serif;font-size:13px;font-weight:400;opacity:.9}
 
