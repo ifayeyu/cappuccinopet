@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Breeds | Cappuccino</title>
+<title>Dog Breeds A–Z: Find the Right Breed | Cappuccino</title>
 <meta name="claude:search" content="Cappuccino, a dog health and lifestyle magazine website. Readers browse vet-reviewed articles on vaccines, nutrition, senior care, boarding, breeds and shopping guides. Forest-green header with a centered wordmark and golden-hour dog photography. A pet blog in the style of an editorial magazine.">
-<meta name="description" content="Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet.">
+<meta name="description" content="Search 8 dog breeds by size, energy, shedding, and family fit. Each profile includes temperament, care needs, and a breed health watch list.">
 
 <link rel="canonical" href="https://cappuccino.pet/breeds">
 <meta property="og:site_name" content="Cappuccino">
-<meta property="og:title" content="Breeds | Cappuccino">
-<meta property="og:description" content="Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet.">
+<meta property="og:title" content="Dog Breeds A–Z: Find the Right Breed | Cappuccino">
+<meta property="og:description" content="Search 8 dog breeds by size, energy, shedding, and family fit. Each profile includes temperament, care needs, and a breed health watch list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cappuccino.pet/breeds">
-<meta property="og:image" content="https://cappuccino.pet/Images/hub-breeds.jpg">
+<meta property="og:image" content="https://cappuccino.pet/Images/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c14d089b5d454776a1342657e92c1aa4"}'></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c14d089b5d454776a1342657e92c1aa4"}'></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dog breed directory", "url": "https://cappuccino.pet/breeds"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,12 +35,331 @@
 <nav class="mobile-nav" id="mnav" aria-label="Mobile"><a href="health-care.html">Health & Care</a><a href="nutrition.html">Nutrition</a><a href="lifestyle.html">Lifestyle</a><a href="breeds.html" aria-current=page>Breeds</a><a href="shopping-guide.html">Shopping Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 </header>
 <main id="main">
-<section class="hero" style="min-height:min(46vh,420px);background-image:url('Images/hub-breeds.jpg')" role="img" aria-label="A woman with glasses nuzzling a Shiba Inu">
-<div class="wrap"><div class="copy"><p class="kicker">Cappuccino</p><h1>Breeds</h1><p>Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet.</p></div></div></section>
-<section class="band"><div class="wrap">
-<div class="section-head"><h2>Latest in Breeds</h2></div><p class="meta">Our first guides in this section are on the way.</p>
-<div class="note" style="margin-top:36px"><h3>Coming up</h3><ul><li><strong>Golden Retriever health: what owners should know</strong> <span class="meta">· coming March 9, 2027</span></li><li><strong>French Bulldog health: breathing, skin, and spine</strong> <span class="meta">· coming March 12, 2027</span></li></ul></div>
+
+<style>
+/* ── Breed directory ── */
+.bhero{background:var(--forest);color:#eef3e2;padding:clamp(32px,5vw,56px) 0 clamp(24px,3vw,36px)}
+.bhero h1{color:var(--lime)}
+.bhero p{max-width:60ch;margin:10px 0 22px;opacity:.92}
+.bsearch{position:relative;max-width:720px}
+.bsearch input{width:100%;min-height:56px;border-radius:999px;border:0;padding:0 22px 0 52px;font:17px "Lato",system-ui,sans-serif;background:#fff;color:#1f2419}
+.bsearch svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#5b6352}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#eef3e2;font:600 14px "Lato",system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+.interp{font-size:14px;margin-top:12px;min-height:1.4em;color:#d9e3c9}
+.blayout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;padding-top:28px;padding-bottom:64px}
+.filters{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.fgroup{border:0;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+.fgroup legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.fopt{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px;cursor:pointer}
+.fopt input{width:18px;height:18px;accent-color:var(--forest)}
+.fopt small{color:var(--muted);margin-left:auto;font-size:13px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:38px;border:0;background:var(--paper);color:var(--ink);font:14px "Lato",system-ui,sans-serif;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.flabel{font-size:14px;font-weight:700;margin:12px 0 6px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.count{font-weight:700;font-size:18px}
+.toolbar select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:15px "Lato",system-ui,sans-serif;padding:0 10px}
+.toolbar .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.viewtog{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.viewtog button{min-height:40px;padding:0 12px;border:0;background:var(--paper);color:var(--ink);cursor:pointer;font:14px "Lato",system-ui,sans-serif}
+.viewtog button[aria-pressed=true]{background:var(--forest);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fpill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:var(--note-bg);border:1px solid var(--line);font-size:13px;cursor:pointer;color:var(--ink)}
+.fpill b{font-weight:400;opacity:.7}
+.clearall{background:none;border:0;color:var(--ink);text-decoration:underline;font-size:13px;cursor:pointer;min-height:32px}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:18px}
+.az a,.az span{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none}
+.az a{background:var(--paper);border:1px solid var(--line)}.az a:hover{background:var(--lime);color:var(--forest)}
+.az span{color:var(--muted);opacity:.45}
+.letter{font-family:"Baloo 2",system-ui,sans-serif;font-size:28px;margin:22px 0 10px;padding-top:6px;border-top:1px solid var(--line);grid-column:1/-1}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.bcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.bcard .tile{display:block;width:100%;height:auto;aspect-ratio:200/140}
+.bcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bcard h3{font-size:20px}.bcard h3 a{text-decoration:none}.bcard h3 a:hover{text-decoration:underline}
+.bmeta{font-size:13px;color:var(--muted)}
+.minis{display:grid;gap:4px;margin-top:2px}
+.meter{display:grid;grid-template-columns:7.2em auto 1fr;align-items:center;gap:8px;font-size:13px}
+.meter .segs{display:flex;gap:3px}.meter i{width:14px;height:8px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--forest)}
+.meter .mw{color:var(--muted)}
+.bfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-size:13px}
+.cmp{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}.cmp input{width:18px;height:18px;accent-color:var(--forest)}
+.bgrid.list{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bgrid.list .bcard{flex-direction:row;border:0;border-bottom:1px solid var(--line);border-radius:0;align-items:center}
+.bgrid.list .tile{width:96px;flex:none}
+.bgrid.list .body{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 14px}
+.bgrid.list .bl,.bgrid.list .minis{display:none}
+.bgrid.list .bfoot{margin:0 0 0 auto;padding:0;gap:16px}
+.bl{font-size:14px;color:var(--muted);margin:0}
+.bcard .meter{grid-template-columns:5.6em auto}.bcard .mw{display:none}
+.empty{padding:40px 20px;text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:14px}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;background:var(--forest);color:#eef3e2;border-radius:16px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0004;max-width:calc(100vw - 24px);flex-wrap:wrap}
+.tray[hidden]{display:none}
+.tray .names{font-size:14px}
+.btn.small{min-height:40px;padding:0 16px;font-size:14px}
+.modal{position:fixed;inset:0;z-index:60;background:#0008;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--foam);color:var(--ink);border-radius:18px;max-width:980px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.xbtn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
+.ctable{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.ctable th,.ctable td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctable thead th{font-family:"Baloo 2",system-ui,sans-serif;font-size:19px}
+.ctable tbody th{color:var(--muted);font-weight:700;width:150px}
+.ctable .meter{display:flex;gap:8px;align-items:center}.ctable .meter .ml:empty{display:none}
+.fbtn{display:none}
+.fsheet-head,.fsheet-foot{display:none}
+@media(max-width:900px){
+ .blayout{grid-template-columns:1fr;gap:0}
+ .fbtn{display:inline-flex}
+ .filters{position:fixed;inset:0;z-index:55;background:var(--foam);max-height:none;padding:0 18px 90px;transform:translateY(100%);transition:transform .25s;visibility:hidden}
+ .filters.open{transform:none;visibility:visible}
+ .fsheet-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--foam);padding:14px 0;z-index:2;border-bottom:1px solid var(--line);margin-bottom:14px}
+ .fsheet-foot{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;padding:12px 18px;background:var(--foam);border-top:1px solid var(--line)}
+ .fsheet-foot .btn{flex:1;justify-content:center}
+ .bgrid.list .minis{display:none}
+}
+/* ── Breed profile ── */
+.card .tile{display:block;width:100%;height:auto}
+.bp-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(20px,4vw,40px)}
+.bp-hero .tile{width:100%;height:auto;border-radius:18px}
+.bp-hero .dek{font-size:19px;color:var(--muted);margin:14px 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.facts dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.facts dd{margin:2px 0 0;font-weight:700;font-size:15px}
+@media(max-width:760px){.bp-hero{grid-template-columns:1fr}.bp-hero figure{order:-1}}
+.bp-nav{position:sticky;top:72px;z-index:10;background:var(--foam);border-bottom:1px solid var(--line);margin-top:24px}
+.bp-nav .wrap{display:flex;gap:4px;overflow-x:auto}
+.bp-nav a{flex:none;padding:14px 12px;text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+.bp-nav a:hover{border-color:var(--lime)}
+@media(max-width:900px){.bp-nav{top:64px}}
+.bp-body{max-width:820px}
+.bp-body section{padding-top:28px}
+.bp-body h2{margin-bottom:14px}
+.traits{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.traits .meter{grid-template-columns:11em auto 1fr;font-size:15px}
+.traits .meter i{width:26px;height:10px}
+.hlist{display:grid;gap:10px;list-style:none;padding:0;margin:0 0 18px}
+.hlist li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hlist strong{display:block}
+.checks2{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks2 li{padding-left:28px;position:relative}
+.checks2 li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:8px;border-left:3px solid var(--forest);border-bottom:3px solid var(--forest);transform:rotate(-45deg)}
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.care div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.care h3{margin-bottom:6px}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.fit{grid-template-columns:1fr}}
+.fit div{border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.fit .yes{background:var(--note-bg)}.fit .no{background:var(--alert-bg)}
+.fit ul{margin:8px 0 0;padding-left:20px}.fit li{margin-bottom:6px}
+.tendency{font-size:14px;color:var(--muted)}
+</style>
+<section class="bhero"><div class="wrap">
+<p class="kicker">Breed directory</p>
+<h1>Find your breed</h1>
+<p>Temperament, care needs, and the health watch list every owner should know. Search by name, or describe the dog you want, like “calm, good with kids”. We’re adding breeds letter by letter; more are on the way.</p>
+<div class="bsearch"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><label class="sr" for="bq">Search breeds</label>
+<input id="bq" type="search" autocomplete="off" placeholder="Search a breed or describe one"></div>
+<div class="interp" id="interp" aria-live="polite"></div>
+<div class="chips" aria-label="Quick picks"><button type="button" class="chip" data-chip="apt" aria-pressed="false">Apartment-friendly</button><button type="button" class="chip" data-chip="kids" aria-pressed="false">Great with kids</button><button type="button" class="chip" data-chip="lowshed" aria-pressed="false">Low shedding</button><button type="button" class="chip" data-chip="ft" aria-pressed="false">First-time owners</button><button type="button" class="chip" data-chip="quiet" aria-pressed="false">Quiet</button><button type="button" class="chip" data-chip="active" aria-pressed="false">Active partner</button><button type="button" class="chip" data-chip="gentlegiant" aria-pressed="false">Gentle giants</button></div>
 </div></section>
+<div class="wrap blayout">
+<aside class="filters" id="filters" aria-label="Filters">
+<div class="fsheet-head"><h2 style="font-size:22px">Filters</h2><button class="xbtn" id="fclose" aria-label="Close filters">✕</button></div>
+<fieldset class="fgroup"><legend>Size</legend><label class="fopt"><input type="checkbox" data-f="size" value="toy">Toy <span class='bmeta'>&nbsp;under 10 lb</span><small>0</small></label><label class="fopt"><input type="checkbox" data-f="size" value="small">Small <span class='bmeta'>&nbsp;10–25 lb</span><small>0</small></label><label class="fopt"><input type="checkbox" data-f="size" value="medium">Medium <span class='bmeta'>&nbsp;25–50 lb</span><small>2</small></label><label class="fopt"><input type="checkbox" data-f="size" value="large">Large <span class='bmeta'>&nbsp;50–90 lb</span><small>4</small></label><label class="fopt"><input type="checkbox" data-f="size" value="giant">Giant <span class='bmeta'>&nbsp;90+ lb</span><small>2</small></label></fieldset>
+<fieldset class="fgroup"><legend>Living with</legend><label class="fopt"><input type="checkbox" data-t="kids">Good with kids</label><label class="fopt"><input type="checkbox" data-t="dogs">Good with other dogs</label><label class="fopt"><input type="checkbox" data-t="apt">Apartment friendly</label><label class="fopt"><input type="checkbox" data-t="train">Easy to train</label><label class="fopt"><input type="checkbox" data-t="ft">First-time owner friendly</label></fieldset>
+<fieldset class="fgroup"><legend>Energy &amp; sound</legend>
+<div class="flabel">Energy</div><div class="seg" role="group" aria-label="Energy"><button type="button" data-k="energy" data-v="low" aria-pressed="false">Low</button><button type="button" data-k="energy" data-v="mod" aria-pressed="false">Moderate</button><button type="button" data-k="energy" data-v="high" aria-pressed="false">High</button></div>
+<div class="flabel">Barking</div><div class="seg" role="group" aria-label="Barking"><button type="button" data-k="bark" data-v="low" aria-pressed="false">Quiet</button><button type="button" data-k="bark" data-v="mod" aria-pressed="false">Some</button><button type="button" data-k="bark" data-v="high" aria-pressed="false">Vocal</button></div></fieldset>
+<fieldset class="fgroup"><legend>Coat &amp; care</legend>
+<div class="flabel">Shedding</div><div class="seg" role="group" aria-label="Shedding"><button type="button" data-k="shed" data-v="low" aria-pressed="false">Low</button><button type="button" data-k="shed" data-v="mod" aria-pressed="false">Moderate</button><button type="button" data-k="shed" data-v="high" aria-pressed="false">Heavy</button></div>
+<div class="flabel">Grooming</div><div class="seg" role="group" aria-label="Grooming"><button type="button" data-k="groom" data-v="low" aria-pressed="false">Low</button><button type="button" data-k="groom" data-v="mod" aria-pressed="false">Moderate</button><button type="button" data-k="groom" data-v="high" aria-pressed="false">High</button></div>
+<p class="bmeta" style="margin:10px 0 0">No dog is truly hypoallergenic. Low-shedding breeds may bother allergies less.</p></fieldset>
+<fieldset class="fgroup"><legend>Breed group</legend><label class="fopt"><input type="checkbox" data-f="group" value="Sporting">Sporting<small>3</small></label><label class="fopt"><input type="checkbox" data-f="group" value="Hound">Hound<small>0</small></label><label class="fopt"><input type="checkbox" data-f="group" value="Working">Working<small>2</small></label><label class="fopt"><input type="checkbox" data-f="group" value="Terrier">Terrier<small>0</small></label><label class="fopt"><input type="checkbox" data-f="group" value="Toy">Toy<small>0</small></label><label class="fopt"><input type="checkbox" data-f="group" value="Non-Sporting">Non-Sporting<small>0</small></label><label class="fopt"><input type="checkbox" data-f="group" value="Herding">Herding<small>1</small></label><label class="fopt"><input type="checkbox" data-f="group" value="Mixed">Mixed<small>2</small></label></fieldset>
+<div class="fsheet-foot"><button class="btn" id="freset" style="border:1px solid var(--line)">Reset</button><button class="btn dark" id="fdone">Show breeds</button></div>
+</aside>
+<main aria-labelledby="count">
+<div class="toolbar"><span class="count" id="count" aria-live="polite"></span>
+<button class="btn small fbtn" id="fopen" style="border:1px solid var(--line)">Filters <span id="fcount"></span></button>
+<div class="right"><label class="sr" for="bsort">Sort</label>
+<select id="bsort"><option value="az">A–Z</option><option value="small">Size: small to large</option><option value="large">Size: large to small</option><option value="energy">Energy: calm first</option><option value="life">Longest lifespan</option></select>
+<div class="viewtog" role="group" aria-label="View"><button data-view="grid" aria-pressed="true">Cards</button><button data-view="list" aria-pressed="false">List</button></div></div></div>
+<div class="pills" id="pills"></div>
+<nav class="az" id="az" aria-label="Jump to letter"></nav>
+<div class="bgrid" id="bgrid"></div>
+<p class="tendency" style="margin-top:28px">Breed traits describe tendencies, not guarantees. Every dog is an individual, and mixed-breed dogs can be wonderful companions. Breed health information is general and has not yet been reviewed by our veterinary reviewer.</p>
+</main></div>
+<div class="tray" id="tray" hidden><span class="names" id="trayn"></span><button class="btn small" id="cmpgo">Compare</button><button class="clearall" id="cmpclear" style="color:#eef3e2">Clear</button></div>
+<div class="modal" id="cmpmodal" hidden role="dialog" aria-modal="true" aria-labelledby="cmptitle"><div class="mbox">
+<div class="mhead"><h2 id="cmptitle">Compare breeds</h2><button class="xbtn" id="cmpclose" aria-label="Close comparison">✕</button></div><div id="cmpbody"></div></div></div>
+<script type="application/json" id="bdata">[{"n": "Labrador Retriever", "s": "labrador-retriever", "g": "Sporting", "z": "large", "life": "11–13 yrs", "wt": "55–80 lb", "ht": "21.5–24.5 in", "al": "Lab", "o": "Canada", "r": [5, 4, 2, 5, 5, 5, 3, 2], "ft": true, "hn": ["Hip dysplasia", "Elbow dysplasia", "Weight gain", "Exercise-induced collapse", "Cruciate ligament tears", "Ear infections"], "bl": "Friendly, eager, and endlessly food-motivated, the Lab is a family dog that also loves a job.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"Labrador Retriever illustration (large size)\"><rect width=\"200\" height=\"140\" fill=\"#e7efdf\"/><ellipse cx=\"100\" cy=\"129\" rx=\"63\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(14.5,12.8) scale(0.9)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}, {"n": "Golden Retriever", "s": "golden-retriever", "g": "Sporting", "z": "large", "life": "10–12 yrs", "wt": "55–75 lb", "ht": "21.5–24 in", "al": "Golden", "o": "Scotland", "r": [4, 5, 3, 5, 5, 5, 2, 2], "ft": true, "hn": ["Higher cancer risk", "Hemangiosarcoma", "Lymphoma", "Hip dysplasia", "Elbow dysplasia", "Allergic skin disease", "Hypothyroidism"], "bl": "Gentle, devoted, and famously patient, the Golden is one of the easiest family dogs to love.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"Golden Retriever illustration (large size)\"><rect width=\"200\" height=\"140\" fill=\"#e7efdf\"/><ellipse cx=\"100\" cy=\"129\" rx=\"63\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(14.5,12.8) scale(0.9)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}, {"n": "German Shepherd", "s": "german-shepherd", "g": "Herding", "z": "large", "life": "7–10 yrs", "wt": "50–90 lb", "ht": "22–26 in", "al": "GSD, Alsatian", "o": "Germany", "r": [5, 5, 3, 4, 3, 5, 3, 1], "ft": false, "hn": ["Hip dysplasia", "Elbow dysplasia", "Degenerative myelopathy", "Bloat (GDV)", "Hemangiosarcoma", "Allergic skin disease"], "bl": "Confident, loyal, and highly trainable, the German Shepherd thrives with a job and a clear routine.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"German Shepherd illustration (large size)\"><rect width=\"200\" height=\"140\" fill=\"#ebe7dc\"/><ellipse cx=\"100\" cy=\"129\" rx=\"63\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(14.5,12.8) scale(0.9)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}, {"n": "German Shorthaired Pointer", "s": "german-shorthaired-pointer", "g": "Sporting", "z": "large", "life": "10–12 yrs", "wt": "45–70 lb", "ht": "21–25 in", "al": "GSP", "o": "Germany", "r": [5, 3, 1, 4, 4, 4, 3, 1], "ft": false, "hn": ["Hip dysplasia", "Bloat (GDV)", "Eyelid problems", "Lymphoma"], "bl": "A tireless, versatile bird dog that wants to run, swim, and work beside you all day.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"German Shorthaired Pointer illustration (large size)\"><rect width=\"200\" height=\"140\" fill=\"#e7efdf\"/><ellipse cx=\"100\" cy=\"129\" rx=\"63\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(14.5,12.8) scale(0.9)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}, {"n": "Great Dane", "s": "great-dane", "g": "Working", "z": "giant", "life": "7–10 yrs", "wt": "110–175 lb", "ht": "28–32 in", "al": "", "o": "Germany", "r": [3, 3, 1, 4, 3, 3, 3, 2], "ft": false, "hn": ["Bloat (GDV)", "Dilated cardiomyopathy", "Osteosarcoma", "Hip dysplasia", "Wobbler syndrome", "Hypothyroidism"], "bl": "A gentle giant: dignified, friendly, and much calmer than his size suggests.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"Great Dane illustration (giant size)\"><rect width=\"200\" height=\"140\" fill=\"#e1e7ed\"/><ellipse cx=\"100\" cy=\"129\" rx=\"70\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(5.0,0.0) scale(1.0)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}, {"n": "Great Pyrenees", "s": "great-pyrenees", "g": "Working", "z": "giant", "life": "10–12 yrs", "wt": "85–100+ lb", "ht": "25–32 in", "al": "Pyr, Pyrenean Mountain Dog", "o": "France and Spain", "r": [2, 4, 2, 4, 3, 2, 4, 1], "ft": false, "hn": ["Hip dysplasia", "Bloat (GDV)", "Osteosarcoma", "Luxating patella"], "bl": "A calm, majestic livestock guardian that watches over its flock and its family.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"Great Pyrenees illustration (giant size)\"><rect width=\"200\" height=\"140\" fill=\"#e1e7ed\"/><ellipse cx=\"100\" cy=\"129\" rx=\"70\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(5.0,0.0) scale(1.0)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}, {"n": "Goldendoodle", "s": "goldendoodle", "g": "Mixed", "z": "medium", "life": "10–15 yrs", "wt": "15–90 lb (varies by Poodle size)", "ht": "13–24 in (varies)", "al": "Groodle, Doodle", "o": "United States", "r": [4, 2, 5, 5, 5, 5, 2, 3], "ft": true, "hn": ["Hip dysplasia", "Elbow dysplasia", "Ear infections", "Allergic skin disease", "Progressive retinal atrophy"], "bl": "A Golden Retriever and Poodle cross, popular for its friendly nature and fluffy coat.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"Goldendoodle illustration (medium size)\"><rect width=\"200\" height=\"140\" fill=\"#e7e3ef\"/><ellipse cx=\"100\" cy=\"129\" rx=\"53\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(27.8,30.7) scale(0.76)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}, {"n": "Labradoodle", "s": "labradoodle", "g": "Mixed", "z": "medium", "life": "12–14 yrs", "wt": "15–65 lb (varies)", "ht": "14–24 in (varies)", "al": "Doodle", "o": "Australia", "r": [4, 2, 5, 5, 5, 5, 2, 3], "ft": true, "hn": ["Hip dysplasia", "Elbow dysplasia", "Ear infections", "Progressive retinal atrophy", "Addison's disease"], "bl": "A Labrador and Poodle cross, first bred in Australia as a lower-shedding guide dog.", "svg": "<svg class=\"tile\" viewBox=\"0 0 200 140\" role=\"img\" aria-label=\"Labradoodle illustration (medium size)\"><rect width=\"200\" height=\"140\" fill=\"#e7e3ef\"/><ellipse cx=\"100\" cy=\"129\" rx=\"53\" ry=\"5\" fill=\"#00000014\"/><g transform=\"translate(27.8,30.7) scale(0.76)\" fill=\"#5b4632\"><path d=\"M44 66 q-22 -18 -14 -40\" stroke=\"#5b4632\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"56\" width=\"98\" height=\"40\" rx=\"20\"/><rect x=\"48\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"64\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><rect x=\"112\" y=\"84\" width=\"13\" height=\"44\" rx=\"6\"/><rect x=\"127\" y=\"86\" width=\"12\" height=\"42\" rx=\"6\" fill=\"#4a3828\"/><path d=\"M118 64 L140 34 L162 42 L144 78 Z\"/><circle cx=\"152\" cy=\"40\" r=\"19\"/><rect x=\"156\" y=\"40\" width=\"30\" height=\"17\" rx=\"8\"/><ellipse cx=\"141\" cy=\"36\" rx=\"7\" ry=\"15\" fill=\"#3d2e21\" transform=\"rotate(-12 141 36)\"/><circle cx=\"183\" cy=\"44\" r=\"3.5\" fill=\"#2a1f16\"/><circle cx=\"159\" cy=\"35\" r=\"2.6\" fill=\"#f7f4ec\"/><\/g><\/svg>"}]</script>
+<script>
+{
+const B=JSON.parse(document.getElementById('bdata').textContent);
+const TR=[["energy","Energy"],["shed","Shedding"],["groom","Grooming"],["kids","Good with kids"],["dogs","Good with dogs"],["train","Trainability"],["bark","Barking"],["apt","Apartment fit"]];
+const TI=Object.fromEntries(TR.map((t,i)=>[t[0],i]));
+const LV={1:"Very low",2:"Low",3:"Moderate",4:"High",5:"Very high"},GD={1:"Not a strength",2:"Fair",3:"Good",4:"Very good",5:"Excellent"},BK={1:"Rarely barks",2:"Quiet",3:"Some barking",4:"Vocal",5:"Very vocal"};
+const word=(k,v)=>k==="bark"?BK[v]:["kids","dogs","train","apt"].includes(k)?GD[v]:LV[v];
+const SZ={toy:"Toy",small:"Small",medium:"Medium",large:"Large",giant:"Giant"},SZO=["toy","small","medium","large","giant"];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rv=(b,k)=>b.r[TI[k]];
+// state
+const S={q:"",size:new Set(),group:new Set(),energy:null,shed:null,groom:null,bark:null,kids:false,dogs:false,apt:false,train:false,ft:false,sort:"az",view:"grid",cmp:[]};
+const BANDS={energy:{low:[1,2],mod:[3,3],high:[4,5]},shed:{low:[1,2],mod:[3,3],high:[4,5]},groom:{low:[1,2],mod:[3,3],high:[4,5]},bark:{low:[1,2],mod:[3,3],high:[4,5]}};
+const BANDNAME={energy:{low:"Low energy",mod:"Moderate energy",high:"High energy"},shed:{low:"Low shedding",mod:"Moderate shedding",high:"Heavy shedding"},groom:{low:"Low grooming",mod:"Moderate grooming",high:"High grooming"},bark:{low:"Quiet",mod:"Some barking",high:"Vocal"}};
+const TOG={kids:"Good with kids",dogs:"Good with other dogs",apt:"Apartment friendly",train:"Easy to train",ft:"First-time owner friendly"};
+// describe-a-dog parser: words -> filters
+const VOCAB=[
+ [/\b(tiny|teacup|toy)\b/,s=>{s.size.add("toy")}],[/\b(small|little|lap)\b/,s=>{s.size.add("toy");s.size.add("small")}],
+ [/\b(medium|mid-size|midsize)\b/,s=>{s.size.add("medium")}],[/\b(big|large)\b/,s=>{s.size.add("large");s.size.add("giant")}],[/\b(giant|huge|massive)\b/,s=>{s.size.add("giant")}],
+ [/\b(quiet|calm neighbors?|doesn'?t bark)\b/,s=>{s.bark="low"}],[/\b(apartment|condo|city|small home)\b/,s=>{s.apt=true}],
+ [/\b(kids?|children|family|families)\b/,s=>{s.kids=true}],[/\b(other dogs|multi-dog|dog-friendly)\b/,s=>{s.dogs=true}],
+ [/\b(hypoallergenic|allerg\w*|low[- ]shed\w*|doesn'?t shed|non-shedding)\b/,s=>{s.shed="low"}],
+ [/\b(active|athletic|running|runner|hiking|hiker|energetic|sporty)\b/,s=>{s.energy="high"}],[/\b(calm|lazy|chill|mellow|low[- ]energy|couch)\b/,s=>{s.energy="low"}],
+ [/\b(first[- ]time|beginner|novice|easy)\b/,s=>{s.ft=true}],[/\b(smart|trainable|easy to train|obedient)\b/,s=>{s.train=true}],
+ [/\b(low[- ]maintenance|easy grooming|wash and go)\b/,s=>{s.groom="low"}],
+];
+const GROUPW={sporting:"Sporting",hound:"Hound",hounds:"Hound",working:"Working",terrier:"Terrier",terriers:"Terrier",herding:"Herding",herder:"Herding",mix:"Mixed",mixed:"Mixed",doodle:"Mixed"};
+let inferred=[];
+function parse(q){
+ const t=q.toLowerCase();const s={size:new Set(),group:new Set()};let rest=t;
+ for(const [re,f] of VOCAB){if(re.test(rest)){f(s);rest=rest.replace(re," ")}}
+ rest=rest.replace(/\b(dog|dogs|breed|breeds|a|an|the|and|with|for|that|is|good|great|who|which|but|not|very|i|want|need|looking|like|my|me)\b/g," ").replace(/[,.;!?]/g," ").trim().replace(/\s+/g," ");
+ return {s,rest};
+}
+function matchText(b,txt){
+ if(!txt)return true;const hay=(b.n+" "+b.al+" "+b.g+" "+b.o).toLowerCase();
+ return txt.split(" ").every(w=>hay.includes(w)||(GROUPW[w]&&b.g===GROUPW[w]));
+}
+function inBand(v,band){return v>=band[0]&&v<=band[1]}
+function filtered(){
+ const {s:p,rest}=parse(S.q);
+ inferred=[];
+ const size=new Set([...S.size,...p.size]);
+ if(p.size.size)inferred.push("Size: "+[...p.size].map(z=>SZ[z]).join(" or "));
+ const eff={};for(const k of ["energy","shed","groom","bark"]){eff[k]=S[k]||p[k]||null;if(!S[k]&&p[k])inferred.push(BANDNAME[k][p[k]])}
+ const tg={};for(const k in TOG){tg[k]=S[k]||!!p[k];if(!S[k]&&p[k])inferred.push(TOG[k])}
+ const nameHit=rest&&B.some(b=>matchText(b,rest));
+ if(rest&&!nameHit&&inferred.length){/* ignore leftover words if description matched */}
+ return B.filter(b=>{
+  if(rest&&(nameHit||!inferred.length)&&!matchText(b,rest))return false;
+  if(size.size&&!size.has(b.z))return false;
+  if(S.group.size&&!S.group.has(b.g))return false;
+  for(const k of ["energy","shed","groom","bark"])if(eff[k]&&!inBand(rv(b,k),BANDS[k][eff[k]]))return false;
+  if(tg.kids&&rv(b,"kids")<4)return false;if(tg.dogs&&rv(b,"dogs")<4)return false;if(tg.apt&&rv(b,"apt")<4)return false;
+  if(tg.train&&rv(b,"train")<4)return false;if(tg.ft&&!b.ft)return false;
+  return true});
+}
+const life=b=>parseInt(b.life);
+function sorted(list){
+ const L=[...list];
+ if(S.sort==="az")L.sort((a,b)=>a.n.localeCompare(b.n));
+ if(S.sort==="small")L.sort((a,b)=>SZO.indexOf(a.z)-SZO.indexOf(b.z)||a.n.localeCompare(b.n));
+ if(S.sort==="large")L.sort((a,b)=>SZO.indexOf(b.z)-SZO.indexOf(a.z)||a.n.localeCompare(b.n));
+ if(S.sort==="life")L.sort((a,b)=>life(b)-life(a)||a.n.localeCompare(b.n));
+ if(S.sort==="energy")L.sort((a,b)=>rv(a,"energy")-rv(b,"energy")||a.n.localeCompare(b.n));
+ return L;
+}
+const meter=(k,v,lab)=>`<div class="meter" role="img" aria-label="${lab}: ${v} of 5, ${word(k,v)}"><span class="ml">${lab}</span><span class="segs">${[0,1,2,3,4].map(i=>`<i class="${i<v?"on":""}"></i>`).join("")}</span><span class="mw">${word(k,v)}</span></div>`;
+function card(b){
+ const on=S.cmp.includes(b.s);
+ return `<article class="bcard"><a href="breed-${esc(b.s)}.html" tabindex="-1" aria-hidden="true">${b.svg}</a><div class="body">
+ <h3><a href="breed-${esc(b.s)}.html">${esc(b.n)}</a></h3>
+ <div class="bmeta">${esc(b.g)} · ${SZ[b.z]} · ${esc(b.life)}</div>
+ <p class="bl">${esc(b.bl)}</p>
+ <div class="minis">${meter("energy",rv(b,"energy"),"Energy")}${meter("shed",rv(b,"shed"),"Shedding")}${meter("kids",rv(b,"kids"),"With kids")}</div>
+ <div class="bfoot"><span class="bmeta">${b.hn.length} health watch items</span><label class="cmp"><input type="checkbox" data-cmp="${esc(b.s)}" ${on?"checked":""} ${!on&&S.cmp.length>=3?"disabled":""}> Compare</label></div>
+ </div></article>`;
+}
+const $=id=>document.getElementById(id);
+function render(){
+ const list=sorted(filtered());
+ $("count").textContent=list.length+(list.length===1?" breed":" breeds");
+ $("interp").textContent=inferred.length?"Matching: "+inferred.join(" · "):"";
+ // pills
+ const pills=[];
+ S.size.forEach(z=>pills.push(["size",z,SZ[z]]));S.group.forEach(g=>pills.push(["group",g,g]));
+ for(const k of ["energy","shed","groom","bark"])if(S[k])pills.push([k,S[k],BANDNAME[k][S[k]]]);
+ for(const k in TOG)if(S[k])pills.push([k,true,TOG[k]]);
+ if(S.q)pills.push(["q","",'"'+S.q+'"']);
+ $("pills").innerHTML=pills.length?pills.map(([k,v,l])=>`<button class="fpill" data-rm="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} <b>✕</b></button>`).join("")+`<button class="clearall" id="clearall">Clear all</button>`:"";
+ $("fcount").textContent=pills.length?`(${pills.length})`:"";
+ // A–Z
+ const letters=new Set(list.map(b=>b.n[0].toUpperCase()));
+ $("az").hidden=S.sort!=="az"||S.view!=="grid";
+ $("az").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(L=>letters.has(L)?`<a href="#L-${L}">${L}</a>`:`<span>${L}</span>`).join("");
+ const g=$("bgrid");g.className="bgrid"+(S.view==="list"?" list":"");
+ if(!list.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>No breeds match all of these</h3><p>Try removing a filter or searching a different word.</p><button class="btn dark small" id="clearall2">Clear all filters</button></div>`;}
+ else if(S.sort==="az"&&S.view==="grid"){let cur="",h="";for(const b of list){const L=b.n[0].toUpperCase();if(L!==cur){cur=L;h+=`<h2 class="letter" id="L-${L}">${L}</h2>`}h+=card(b)}g.innerHTML=h}
+ else g.innerHTML=list.map(card).join("");
+ syncControls();renderTray();
+}
+function syncControls(){
+ document.querySelectorAll("[data-f=size]").forEach(i=>i.checked=S.size.has(i.value));
+ document.querySelectorAll("[data-f=group]").forEach(i=>i.checked=S.group.has(i.value));
+ document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.k]===b.dataset.v));
+ document.querySelectorAll("[data-t]").forEach(i=>i.checked=!!S[i.dataset.t]);
+ document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",chipOn(c.dataset.chip)));
+ document.querySelectorAll(".viewtog button").forEach(b=>b.setAttribute("aria-pressed",S.view===b.dataset.view));
+}
+const CHIPS={apt:s=>s.apt,kids:s=>s.kids,lowshed:s=>s.shed==="low",ft:s=>s.ft,quiet:s=>s.bark==="low",active:s=>s.energy==="high",gentlegiant:s=>s.size.has("giant")&&s.energy==="low"};
+const chipOn=c=>CHIPS[c]?CHIPS[c](S):false;
+function toggleChip(c){
+ const on=chipOn(c);
+ if(c==="apt")S.apt=!on;if(c==="kids")S.kids=!on;if(c==="ft")S.ft=!on;
+ if(c==="lowshed")S.shed=on?null:"low";if(c==="quiet")S.bark=on?null:"low";if(c==="active")S.energy=on?null:"high";
+ if(c==="gentlegiant"){if(on){S.size.delete("giant");S.energy=null}else{S.size.add("giant");S.energy="low"}}
+}
+function renderTray(){
+ const t=$("tray");t.hidden=!S.cmp.length;
+ $("trayn").textContent=S.cmp.map(s=>B.find(b=>b.s===s).n).join(", ");
+ $("cmpgo").textContent=`Compare (${S.cmp.length})`;$("cmpgo").disabled=S.cmp.length<2;
+}
+function openCompare(){
+ const L=S.cmp.map(s=>B.find(b=>b.s===s));
+ const row=(lab,f)=>`<tr><th scope="row">${lab}</th>${L.map(b=>`<td>${f(b)}</td>`).join("")}</tr>`;
+ let h=`<div class="scroll"><table class="ctable"><thead><tr><th></th>${L.map(b=>`<th scope="col"><a href="breed-${esc(b.s)}.html">${esc(b.n)}</a></th>`).join("")}</tr></thead><tbody>`;
+ h+=row("Group",b=>esc(b.g))+row("Size",b=>SZ[b.z])+row("Height",b=>esc(b.ht))+row("Weight",b=>esc(b.wt))+row("Life expectancy",b=>esc(b.life));
+ for(const [k,l] of TR)h+=row(l,b=>meter(k,rv(b,k),""));
+ h+=row("First-time owners",b=>b.ft?"Good choice":"Better with experience");
+ h+=row("Health watch",b=>b.hn.map(esc).join("<br>"));
+ h+=`</tbody></table></div>`;
+ $("cmpbody").innerHTML=h;$("cmpmodal").hidden=false;$("cmpclose").focus();
+}
+// events
+let tmr;
+$("bq").addEventListener("input",e=>{clearTimeout(tmr);tmr=setTimeout(()=>{S.q=e.target.value.trim();render()},120)});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.f){const set=S[t.dataset.f];t.checked?set.add(t.value):set.delete(t.value);render()}
+ if(t.dataset.t){S[t.dataset.t]=t.checked;render()}
+ if(t.dataset.cmp){const s=t.dataset.cmp;S.cmp=t.checked?[...S.cmp,s].slice(0,3):S.cmp.filter(x=>x!==s);render()}
+ if(t.id==="bsort"){S.sort=t.value;render()}
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.k){S[b.dataset.k]=S[b.dataset.k]===b.dataset.v?null:b.dataset.v;render()}
+ else if(b.dataset.chip){toggleChip(b.dataset.chip);render()}
+ else if(b.dataset.view){S.view=b.dataset.view;render()}
+ else if(b.dataset.rm){const k=b.dataset.rm,v=b.dataset.v;if(k==="size"||k==="group")S[k].delete(v);else if(k==="q"){S.q="";$("bq").value=""}else S[k]=k in TOG?false:null;render()}
+ else if(b.id==="clearall"||b.id==="clearall2"||b.id==="freset"){Object.assign(S,{q:"",energy:null,shed:null,groom:null,bark:null,kids:false,dogs:false,apt:false,train:false,ft:false});S.size.clear();S.group.clear();$("bq").value="";render()}
+ else if(b.id==="fopen"){$("filters").classList.add("open");$("fclose").focus()}
+ else if(b.id==="fclose"||b.id==="fdone"){$("filters").classList.remove("open");$("fopen").focus()}
+ else if(b.id==="cmpgo")openCompare();
+ else if(b.id==="cmpclear"){S.cmp=[];render()}
+ else if(b.id==="cmpclose"){$("cmpmodal").hidden=true}
+});
+$("cmpmodal").addEventListener("click",e=>{if(e.target.id==="cmpmodal")$("cmpmodal").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("cmpmodal").hidden=true;$("filters").classList.remove("open")}});
+render();
+}
+</script>
 </main>
 <footer class="site-foot">
 <div class="wrap">
@@ -59,7 +378,7 @@
 </footer>
 <script>
 {
-const IDX=[{"t": "How to Keep a Dog Health Journal (and Why Your Vet Will Thank You)", "u": "dog-health-journal.html", "c": "Health & Care", "k": "Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track. A journal records your dog’s normal, so changes stand out early. Track five basics: weight, appetite, water, stool, and energy. Add sleeping breathing rate for seniors and dogs with heart concerns. Log every food change, medication, vaccine, and boarding stay with dates. Bring it to every vet visit. Patterns with dates help your vet more than memory. \n Dogs can’t tell us when something feels different. They show it in small ways: half a bowl left at dinner, an extra trip to the water dish, a slower climb up the stairs. One day, these things are easy to miss. Over three weeks they form a pattern, and patterns are what your veterinarian needs. \n A dog health journal is simply a dated record of your dog’s normal and of anything that changes. It doesn’t replace a vet. It makes every vet visit more useful. \n\n Why a journal helps \n \n  It defines “normal.”  You can’t notice a change in thirst if you never knew how much your dog usually drinks. \n  Memory is unreliable.  “When did the scratching start?” is hard to answer in an exam room. A dated note answers it in seconds. \n  It connects causes.  New treats on Monday, soft stool on Wednesday. Written down, the link is obvious. \n  It travels.  Boarding staff, pet sitters, and emergency clinics all work better with a one-page summary. \n \n\n Start with a one-page baseline \n Write this once, then update it when something changes. \n  \n  Baseline item  What to write down  \n  Basics  Name, breed or mix, date of birth (or estimated age), sex, spayed or neutered, microchip number  \n  Weight  Current weight and date. Weigh on the same scale each time.  \n  Food  Brand, formula, amount per meal, meals per day, treats and chews  \n  Medications and preventives  Name, dose, schedule, prescribing vet, start date  \n  Vaccines  Each vaccine, date given, and due date (copy from your vet’s records)  \n"}, {"t": "Dog Vaccine Schedule, Explained: Puppies, Adults, and Seniors", "u": "dog-vaccine-schedule.html", "c": "Health & Care", "k": "Core versus lifestyle vaccines, why puppies need a series, and how often adult dogs need boosters, in plain English. Core vaccines are recommended for every dog. Lifestyle (noncore) vaccines depend on where your dog lives and what it does. Puppies get a series of shots a few weeks apart, finishing at 16 weeks or older. After the first-year booster, many core vaccines are given every three years. Others, like leptospirosis, are yearly. Your vet tailors the schedule to your dog. This guide helps you ask good questions. \n Vaccines are one of the simplest, most effective ways to protect your dog. The schedule can still feel confusing: some shots are yearly, some every three years, and boarding facilities ask for others. This guide explains how it fits together so you can have a clear conversation with your vet. \n\n Core and lifestyle vaccines \n The American Animal Hospital Association (AAHA) publishes vaccination guidelines that many US veterinarians follow. They sort vaccines into two groups. \n  Core vaccines  are recommended for every dog because the diseases are widespread, serious, or can spread to people: \n \n  Distemper  \n  Adenovirus  (protects against infectious canine hepatitis) \n  Parvovirus  \n  Parainfluenza  (often included in the same combination shot) \n  Rabies  (also required by law in most of the US) \n  Leptospirosis , which AAHA added as a recommended core vaccine for all dogs in its 2024 update \n \n Distemper, adenovirus, parvovirus, and parainfluenza are usually given together in one combination shot. You may see it written as DAPP, DHPP, or DA2PP on your records. \n  Lifestyle (noncore) vaccines  depend on your dog’s risk: \n \n  Bordetella  (a common cause of “kennel cough”): often required for boarding, daycare, grooming, and training classes \n  Canine influenza:  for dogs in group settings or areas with outbreaks \n  Lyme disease:  for dogs in areas where Lyme-carrying ticks are common \n  Rattlesnake toxoid:  considered in some regions \n \n\n Why puppies need a series of shots \n"}, {"t": "Dog Food Allergy vs. Food Intolerance: What’s the Difference?", "u": "dog-food-allergy-vs-intolerance.html", "c": "Nutrition", "k": "One involves the immune system and often shows up as itchy skin. The other usually upsets the stomach. Here’s how vets tell them apart. A food allergy is an immune reaction. A food intolerance is not. Food allergies in dogs often show up as itchy skin, paws, and ears, or as repeat ear infections. The most commonly reported triggers are proteins such as beef, dairy, and chicken, not grains. The reliable way to diagnose a food allergy is a vet-guided elimination diet. Blood, saliva, and hair tests are not reliable. \n “My dog is allergic to chicken” is one of the most common things owners say, and sometimes it’s true. Often, though, what’s happening is something different, and the difference changes what you should do next. \n\n The short answer \n  \n    Food allergy  Food intolerance  \n  What’s happening  The immune system overreacts to an ingredient, usually a protein  The gut has trouble with a food. The immune system isn’t involved.  \n  Typical signs  Itchy skin, licking or chewing paws, ear infections, sometimes stomach upset  Gas, loose stool, vomiting, belly discomfort  \n  Amount needed  Even small amounts can trigger it  Often depends on how much was eaten  \n  Common examples  Beef, dairy, chicken, wheat  Rich or fatty food, sudden diet changes, dairy  \n  \n\n What a food allergy looks like \n Vets call it a cutaneous adverse food reaction, because in dogs it most often shows up in the skin. Common signs include: \n \n Itching that doesn’t follow the seasons \n Licking or chewing the paws \n Itchy ears or ear infections that keep coming back \n Itching around the face, armpits, belly, or rear \n Sometimes, loose stool or more frequent bowel movements \n \n Many other conditions cause the same signs, including environmental allergies (pollen, dust mites), fleas, and skin infections. That overlap is why food allergy can’t be confirmed by symptoms alone. \n\n The most common triggers \n A 2016 review of published studies, in  BMC Veterinary Research , found that the food allergens reported most ofte"}, {"t": "How to Prepare Your Dog for Boarding or Daycare", "u": "prepare-dog-for-boarding-daycare.html", "c": "Lifestyle", "k": "Vaccines to schedule early, the trial day most owners skip, and a packing list that makes drop-off calm for everyone. Book vaccines two or more weeks before the stay. Many facilities require rabies, DAPP, and Bordetella. Do a trial day or overnight first, especially for a first stay. Pack your dog’s own food, pre-portioned, to avoid a sudden diet change. Watch for coughing in the two weeks after pickup. \n A good boarding stay or daycare day starts weeks before drop-off. A little preparation means fewer surprises at check-in, a calmer dog, and less worry for you. \n\n Three to four weeks before \n Check vaccine requirements \n Each facility sets its own rules, so ask for their list in writing. Most require some or all of: \n \n  Rabies  \n  DAPP or DHPP  (the distemper and parvovirus combination shot) \n  Bordetella  (for kennel cough) \n Sometimes  canine influenza , a recent fecal test, and proof of flea and tick prevention \n \n Many facilities want vaccines given a week or more before the first visit so they have time to work. Canine influenza needs two doses a few weeks apart. Book your vet appointment early. Our  vaccine guide  explains what each one does. \n Tour the facility \n Ask to see where dogs sleep and play. Questions worth asking: \n \n How are dogs grouped by size and play style? \n What is the staff-to-dog ratio during group play? \n Is someone on site overnight? \n Which vet do you use in an emergency, and how will you reach me? \n Can you give medications, and how do you record them? \n \n\n One to two weeks before \n Do a trial run \n Most good daycares require a temperament evaluation. For boarding, a half-day or single overnight before a long trip lets your dog learn that you come back. It also lets staff learn your dog. \n Update ID \n Make sure the microchip is registered with your current phone number, and that your dog’s collar tag is readable. \n Write a one-page care sheet "}, {"t": "Senior Dog Basics: When Your Dog Becomes a Senior and What Changes", "u": "senior-dog-care-basics.html", "c": "Health & Care", "k": "Big dogs can be seniors at 7, small dogs closer to 12. Here’s what to watch for, what to ask your vet, and easy changes at home. AAHA defines a senior dog as one in the last 25% of its expected lifespan, so the age depends on size and breed. Senior dogs should see the vet about every six months, even if they seem healthy. Watch for changes in thirst, weight, mobility, sleep, and behavior. They’re often the first signs of a problem. Small changes at home, like rugs, ramps, and night lights, make a big difference. \n “Old age is not a disease” is a saying among vets. Getting older does bring changes, though, and catching them early often means more good years. Here’s how to know when your dog has become a senior and what to do about it. \n\n When is a dog a senior? \n There’s no single birthday. AAHA defines a senior dog as one in the last 25% of its estimated lifespan. Because smaller dogs tend to live longer: \n \n  Small breeds  may not be seniors until around 12 years old. \n  Large and giant breeds  can reach senior status as early as 7 to 8. \n \n Mixed breeds fall somewhere in between. Your vet can help you place your dog. \n\n Vet visits: twice a year \n AAHA recommends that senior dogs see their veterinarian every six months, even when they look healthy. Dogs age faster than we do, so six months can bring real change. A senior visit usually includes: \n \n A nose-to-tail physical exam, including a look at teeth and gums \n Weight and body condition \n Lab work such as blood and urine tests, which can find problems before signs show \n Questions about mobility, behavior, sleep, appetite, and thirst \n Parasite prevention, testing, and vaccines \n \n Bring notes. Your observations at home are some of the most useful information your vet gets. A  dog health journal  makes this easy. \n\n Common changes to watch for \n Stiffness and mobility \n Arthritis is one of the most common conditions in older dogs, and early treatment can help. Watch for slowness getting up, hesitating at stairs or the car, laggin"}, {"t": "Health & Care", "u": "health-care.html", "c": "Section", "k": "Vaccines, check-ups, senior care, and the everyday signs worth noticing. Every article is written to be reviewed by a veterinarian before it is marked vet-reviewed."}, {"t": "Nutrition", "u": "nutrition.html", "c": "Section", "k": "Food labels, allergies, weight, and feeding at every life stage, explained without fads or miracle claims."}, {"t": "Lifestyle", "u": "lifestyle.html", "c": "Section", "k": "Daycare, boarding, travel, routines, and the small rituals of a good life with a dog."}, {"t": "Breeds", "u": "breeds.html", "c": "Section", "k": "Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet."}, {"t": "Shopping Guide", "u": "shopping-guide.html", "c": "Section", "k": "Practical gear picks chosen for safety, fit, and durability. We never recommend supplements or medications with health claims."}, {"t": "About Cappuccino", "u": "about.html", "c": "About", "k": "About Cappuccino"}, {"t": "Editorial Policy", "u": "editorial-policy.html", "c": "About", "k": "Editorial Policy"}, {"t": "Privacy Policy", "u": "privacy-policy.html", "c": "About", "k": "Privacy Policy"}, {"t": "Affiliate Disclosure", "u": "affiliate-disclosure.html", "c": "About", "k": "Affiliate Disclosure"}, {"t": "Medical Disclaimer", "u": "medical-disclaimer.html", "c": "About", "k": "Medical Disclaimer"}, {"t": "Contact", "u": "contact.html", "c": "About", "k": "Contact"}];
+const IDX=[{"t": "How to Keep a Dog Health Journal (and Why Your Vet Will Thank You)", "u": "dog-health-journal.html", "c": "Health & Care", "k": "Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track. A journal records your dog’s normal, so changes stand out early. Track five basics: weight, appetite, water, stool, and energy. Add sleeping breathing rate for seniors and dogs with heart concerns. Log every food change, medication, vaccine, and boarding stay with dates. Bring it to every vet visit. Patterns with dates help your vet more than memory. \n Dogs can’t tell us when something feels different. They show it in small ways: half a bowl left at dinner, an extra trip to the water dish, a slower climb up the stairs. One day, these things are easy to miss. Over three weeks they form a pattern, and patterns are what your veterinarian needs. \n A dog health journal is simply a dated record of your dog’s normal and of anything that changes. It doesn’t replace a vet. It makes every vet visit more useful. \n\n Why a journal helps \n \n  It defines “normal.”  You can’t notice a change in thirst if you never knew how much your dog usually drinks. \n  Memory is unreliable.  “When did the scratching start?” is hard to answer in an exam room. A dated note answers it in seconds. \n  It connects causes.  New treats on Monday, soft stool on Wednesday. Written down, the link is obvious. \n  It travels.  Boarding staff, pet sitters, and emergency clinics all work better with a one-page summary. \n \n\n Start with a one-page baseline \n Write this once, then update it when something changes. \n  \n  Baseline item  What to write down  \n  Basics  Name, breed or mix, date of birth (or estimated age), sex, spayed or neutered, microchip number  \n  Weight  Current weight and date. Weigh on the same scale each time.  \n  Food  Brand, formula, amount per meal, meals per day, treats and chews  \n  Medications and preventives  Name, dose, schedule, prescribing vet, start date  \n  Vaccines  Each vaccine, date given, and due date (copy from your vet’s records)  \n"}, {"t": "Dog Vaccine Schedule, Explained: Puppies, Adults, and Seniors", "u": "dog-vaccine-schedule.html", "c": "Health & Care", "k": "Core versus lifestyle vaccines, why puppies need a series, and how often adult dogs need boosters, in plain English. Core vaccines are recommended for every dog. Lifestyle (noncore) vaccines depend on where your dog lives and what it does. Puppies get a series of shots a few weeks apart, finishing at 16 weeks or older. After the first-year booster, many core vaccines are given every three years. Others, like leptospirosis, are yearly. Your vet tailors the schedule to your dog. This guide helps you ask good questions. \n Vaccines are one of the simplest, most effective ways to protect your dog. The schedule can still feel confusing: some shots are yearly, some every three years, and boarding facilities ask for others. This guide explains how it fits together so you can have a clear conversation with your vet. \n\n Core and lifestyle vaccines \n The American Animal Hospital Association (AAHA) publishes vaccination guidelines that many US veterinarians follow. They sort vaccines into two groups. \n  Core vaccines  are recommended for every dog because the diseases are widespread, serious, or can spread to people: \n \n  Distemper  \n  Adenovirus  (protects against infectious canine hepatitis) \n  Parvovirus  \n  Parainfluenza  (often included in the same combination shot) \n  Rabies  (also required by law in most of the US) \n  Leptospirosis , which AAHA added as a recommended core vaccine for all dogs in its 2024 update \n \n Distemper, adenovirus, parvovirus, and parainfluenza are usually given together in one combination shot. You may see it written as DAPP, DHPP, or DA2PP on your records. \n  Lifestyle (noncore) vaccines  depend on your dog’s risk: \n \n  Bordetella  (a common cause of “kennel cough”): often required for boarding, daycare, grooming, and training classes \n  Canine influenza:  for dogs in group settings or areas with outbreaks \n  Lyme disease:  for dogs in areas where Lyme-carrying ticks are common \n  Rattlesnake toxoid:  considered in some regions \n \n\n Why puppies need a series of shots \n"}, {"t": "Dog Food Allergy vs. Food Intolerance: What’s the Difference?", "u": "dog-food-allergy-vs-intolerance.html", "c": "Nutrition", "k": "One involves the immune system and often shows up as itchy skin. The other usually upsets the stomach. Here’s how vets tell them apart. A food allergy is an immune reaction. A food intolerance is not. Food allergies in dogs often show up as itchy skin, paws, and ears, or as repeat ear infections. The most commonly reported triggers are proteins such as beef, dairy, and chicken, not grains. The reliable way to diagnose a food allergy is a vet-guided elimination diet. Blood, saliva, and hair tests are not reliable. \n “My dog is allergic to chicken” is one of the most common things owners say, and sometimes it’s true. Often, though, what’s happening is something different, and the difference changes what you should do next. \n\n The short answer \n  \n    Food allergy  Food intolerance  \n  What’s happening  The immune system overreacts to an ingredient, usually a protein  The gut has trouble with a food. The immune system isn’t involved.  \n  Typical signs  Itchy skin, licking or chewing paws, ear infections, sometimes stomach upset  Gas, loose stool, vomiting, belly discomfort  \n  Amount needed  Even small amounts can trigger it  Often depends on how much was eaten  \n  Common examples  Beef, dairy, chicken, wheat  Rich or fatty food, sudden diet changes, dairy  \n  \n\n What a food allergy looks like \n Vets call it a cutaneous adverse food reaction, because in dogs it most often shows up in the skin. Common signs include: \n \n Itching that doesn’t follow the seasons \n Licking or chewing the paws \n Itchy ears or ear infections that keep coming back \n Itching around the face, armpits, belly, or rear \n Sometimes, loose stool or more frequent bowel movements \n \n Many other conditions cause the same signs, including environmental allergies (pollen, dust mites), fleas, and skin infections. That overlap is why food allergy can’t be confirmed by symptoms alone. \n\n The most common triggers \n A 2016 review of published studies, in  BMC Veterinary Research , found that the food allergens reported most ofte"}, {"t": "How to Prepare Your Dog for Boarding or Daycare", "u": "prepare-dog-for-boarding-daycare.html", "c": "Lifestyle", "k": "Vaccines to schedule early, the trial day most owners skip, and a packing list that makes drop-off calm for everyone. Book vaccines two or more weeks before the stay. Many facilities require rabies, DAPP, and Bordetella. Do a trial day or overnight first, especially for a first stay. Pack your dog’s own food, pre-portioned, to avoid a sudden diet change. Watch for coughing in the two weeks after pickup. \n A good boarding stay or daycare day starts weeks before drop-off. A little preparation means fewer surprises at check-in, a calmer dog, and less worry for you. \n\n Three to four weeks before \n Check vaccine requirements \n Each facility sets its own rules, so ask for their list in writing. Most require some or all of: \n \n  Rabies  \n  DAPP or DHPP  (the distemper and parvovirus combination shot) \n  Bordetella  (for kennel cough) \n Sometimes  canine influenza , a recent fecal test, and proof of flea and tick prevention \n \n Many facilities want vaccines given a week or more before the first visit so they have time to work. Canine influenza needs two doses a few weeks apart. Book your vet appointment early. Our  vaccine guide  explains what each one does. \n Tour the facility \n Ask to see where dogs sleep and play. Questions worth asking: \n \n How are dogs grouped by size and play style? \n What is the staff-to-dog ratio during group play? \n Is someone on site overnight? \n Which vet do you use in an emergency, and how will you reach me? \n Can you give medications, and how do you record them? \n \n\n One to two weeks before \n Do a trial run \n Most good daycares require a temperament evaluation. For boarding, a half-day or single overnight before a long trip lets your dog learn that you come back. It also lets staff learn your dog. \n Update ID \n Make sure the microchip is registered with your current phone number, and that your dog’s collar tag is readable. \n Write a one-page care sheet "}, {"t": "Senior Dog Basics: When Your Dog Becomes a Senior and What Changes", "u": "senior-dog-care-basics.html", "c": "Health & Care", "k": "Big dogs can be seniors at 7, small dogs closer to 12. Here’s what to watch for, what to ask your vet, and easy changes at home. AAHA defines a senior dog as one in the last 25% of its expected lifespan, so the age depends on size and breed. Senior dogs should see the vet about every six months, even if they seem healthy. Watch for changes in thirst, weight, mobility, sleep, and behavior. They’re often the first signs of a problem. Small changes at home, like rugs, ramps, and night lights, make a big difference. \n “Old age is not a disease” is a saying among vets. Getting older does bring changes, though, and catching them early often means more good years. Here’s how to know when your dog has become a senior and what to do about it. \n\n When is a dog a senior? \n There’s no single birthday. AAHA defines a senior dog as one in the last 25% of its estimated lifespan. Because smaller dogs tend to live longer: \n \n  Small breeds  may not be seniors until around 12 years old. \n  Large and giant breeds  can reach senior status as early as 7 to 8. \n \n Mixed breeds fall somewhere in between. Your vet can help you place your dog. \n\n Vet visits: twice a year \n AAHA recommends that senior dogs see their veterinarian every six months, even when they look healthy. Dogs age faster than we do, so six months can bring real change. A senior visit usually includes: \n \n A nose-to-tail physical exam, including a look at teeth and gums \n Weight and body condition \n Lab work such as blood and urine tests, which can find problems before signs show \n Questions about mobility, behavior, sleep, appetite, and thirst \n Parasite prevention, testing, and vaccines \n \n Bring notes. Your observations at home are some of the most useful information your vet gets. A  dog health journal  makes this easy. \n\n Common changes to watch for \n Stiffness and mobility \n Arthritis is one of the most common conditions in older dogs, and early treatment can help. Watch for slowness getting up, hesitating at stairs or the car, laggin"}, {"t": "Health & Care", "u": "health-care.html", "c": "Section", "k": "Vaccines, check-ups, senior care, and the everyday signs worth noticing. Every article is written to be reviewed by a veterinarian before it is marked vet-reviewed."}, {"t": "Nutrition", "u": "nutrition.html", "c": "Section", "k": "Food labels, allergies, weight, and feeding at every life stage, explained without fads or miracle claims."}, {"t": "Lifestyle", "u": "lifestyle.html", "c": "Section", "k": "Daycare, boarding, travel, routines, and the small rituals of a good life with a dog."}, {"t": "Breeds", "u": "breeds.html", "c": "Section", "k": "Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet."}, {"t": "Shopping Guide", "u": "shopping-guide.html", "c": "Section", "k": "Practical gear picks chosen for safety, fit, and durability. We never recommend supplements or medications with health claims."}, {"t": "About Cappuccino", "u": "about.html", "c": "About", "k": "About Cappuccino"}, {"t": "Editorial Policy", "u": "editorial-policy.html", "c": "About", "k": "Editorial Policy"}, {"t": "Privacy Policy", "u": "privacy-policy.html", "c": "About", "k": "Privacy Policy"}, {"t": "Affiliate Disclosure", "u": "affiliate-disclosure.html", "c": "About", "k": "Affiliate Disclosure"}, {"t": "Medical Disclaimer", "u": "medical-disclaimer.html", "c": "About", "k": "Medical Disclaimer"}, {"t": "Contact", "u": "contact.html", "c": "About", "k": "Contact"}, {"t": "Labrador Retriever", "u": "breed-labrador-retriever.html", "c": "Breed", "k": "Lab Sporting Friendly, eager, and endlessly food-motivated, the Lab is a family dog that also loves a job. Hip dysplasia Elbow dysplasia Weight gain Exercise-induced collapse Cruciate ligament tears Ear infections"}, {"t": "Golden Retriever", "u": "breed-golden-retriever.html", "c": "Breed", "k": "Golden Sporting Gentle, devoted, and famously patient, the Golden is one of the easiest family dogs to love. Higher cancer risk Hemangiosarcoma Lymphoma Hip dysplasia Elbow dysplasia Allergic skin disease Hypothyroidism"}, {"t": "German Shepherd", "u": "breed-german-shepherd.html", "c": "Breed", "k": "GSD, Alsatian Herding Confident, loyal, and highly trainable, the German Shepherd thrives with a job and a clear routine. Hip dysplasia Elbow dysplasia Degenerative myelopathy Bloat (GDV) Hemangiosarcoma Allergic skin disease"}, {"t": "German Shorthaired Pointer", "u": "breed-german-shorthaired-pointer.html", "c": "Breed", "k": "GSP Sporting A tireless, versatile bird dog that wants to run, swim, and work beside you all day. Hip dysplasia Bloat (GDV) Eyelid problems Lymphoma"}, {"t": "Great Dane", "u": "breed-great-dane.html", "c": "Breed", "k": " Working A gentle giant: dignified, friendly, and much calmer than his size suggests. Bloat (GDV) Dilated cardiomyopathy Osteosarcoma Hip dysplasia Wobbler syndrome Hypothyroidism"}, {"t": "Great Pyrenees", "u": "breed-great-pyrenees.html", "c": "Breed", "k": "Pyr, Pyrenean Mountain Dog Working A calm, majestic livestock guardian that watches over its flock and its family. Hip dysplasia Bloat (GDV) Osteosarcoma Luxating patella"}, {"t": "Goldendoodle", "u": "breed-goldendoodle.html", "c": "Breed", "k": "Groodle, Doodle Mixed A Golden Retriever and Poodle cross, popular for its friendly nature and fluffy coat. Hip dysplasia Elbow dysplasia Ear infections Allergic skin disease Progressive retinal atrophy"}, {"t": "Labradoodle", "u": "breed-labradoodle.html", "c": "Breed", "k": "Doodle Mixed A Labrador and Poodle cross, first bred in Australia as a lower-shedding guide dog. Hip dysplasia Elbow dysplasia Ear infections Progressive retinal atrophy Addison's disease"}, {"t": "Breed directory", "u": "breeds.html", "c": "Breeds", "k": "find a breed dog breeds a-z compare size energy shedding"}];
 const b=document.querySelector('.menu-btn'),m=document.getElementById('mnav'),sb=document.querySelector('.search-btn'),sp=document.getElementById('search-panel'),q=document.getElementById('q'),ul=sp&&sp.querySelector('.results');
 const closeMenu=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')};
 const closeSearch=()=>{sp.hidden=true;sb.setAttribute('aria-expanded','false')};
