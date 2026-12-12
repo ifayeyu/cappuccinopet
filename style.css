@@ -163,7 +163,6 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 .hero.hub.banner.light::before{background:none}
 .hero.hub.banner.light h1{text-shadow:none}
 @media(max-width:600px){
- .hero.hub.banner{aspect-ratio:auto;min-height:400px;background-position:var(--mpos)}
- .hero.hub.banner:not(.light)::before{background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,0) 85%)}
- .hero.hub.banner.light::before{background:linear-gradient(0deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.75) 32%,rgba(255,255,255,0) 58%)}
+ .hero.hub.banner{min-height:0;aspect-ratio:auto;align-items:flex-start;background-image:var(--mimg)!important;background-size:100% auto!important;background-position:top center!important;background-repeat:no-repeat;background-color:var(--mbg);padding:calc(56vw + 22px) 0 30px}
+ .hero.hub.banner::before{display:none}
 }
