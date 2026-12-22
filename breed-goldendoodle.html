@@ -41,6 +41,12 @@
 .bhero{background:var(--forest);color:#eef3e2;padding:clamp(32px,5vw,56px) 0 clamp(24px,3vw,36px)}
 .bhero h1{color:var(--lime)}
 .bhero p{max-width:60ch;margin:10px 0 22px;opacity:.92}
+.bhero.banner{background-color:var(--mbg);background-size:cover;background-position:right center;background-repeat:no-repeat;color:var(--forest);aspect-ratio:var(--r);display:flex;align-items:center;padding:28px 0}
+.bhero.banner .wrap{width:100%}.bhero.banner .bcopy{margin-left:auto;max-width:540px}
+.bhero.banner h1{color:var(--forest)}.bhero.banner p{opacity:1}.bhero.banner .interp{color:var(--forest)}
+.bhero.banner .chip{border-color:#00360066;color:var(--forest);background:#ffffff40}
+.bhero.banner .chip[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+@media(max-width:900px){.bhero.banner{aspect-ratio:auto;display:block;background-image:var(--mimg)!important;background-size:100% auto;background-position:top center;padding:calc(56vw + 22px) 0 28px}.bhero.banner .bcopy{margin-left:0;max-width:none}}
 .bsearch{position:relative;max-width:720px}
 .bsearch input{width:100%;min-height:56px;border-radius:999px;border:0;padding:0 22px 0 52px;font:17px "Lato",system-ui,sans-serif;background:#fff;color:#1f2419}
 .bsearch svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#5b6352}
