@@ -6,17 +6,17 @@ COLOUR/TYPE: forest #003600 + chartreuse #e6f59a accent + foam #f7f4ec; Baloo 2 
 LAYOUT: centered-logo split nav, 1200px content, 720px reading column, full-width bands
 */
 :root{color-scheme:light dark;
---forest:#003600;--forest-2:#0f4d0f;--lime:#e6f59a;--foam:light-dark(#f7f4ec,#141a11);
+--forest:#1e2b2a;--forest-2:#1d334e;--lime:#fff1db;--cream:#fff1db;--espresso:#332d2f;--navy:#1d334e;--foam:light-dark(#fff1db,#161b1a);
 --paper:light-dark(#ffffff,#1b2317);--ink:light-dark(#1f2419,#ecefe4);--muted:light-dark(#5b6352,#a9b19c);
 --line:light-dark(#e3e0d4,#2f3a29);--crema:#c79a62;--alert-bg:light-dark(#fff6e0,#2c2614);--alert-line:#d99a1e;
 --note-bg:light-dark(#eef5e6,#1f2b19)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
-body{margin:0;background:var(--foam);color:var(--ink);font:17px/1.65 "Lato",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--foam);color:var(--ink);font:17px/1.65 "Jost",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3,.display{font-family:"Baloo 2","Lato",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1,h2,h3,.display{font-family:"Bebas Neue","Jost",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,5vw,52px);font-weight:700}
 h2{font-size:clamp(26px,3vw,34px);font-weight:700}
 h3{font-size:21px;font-weight:600;line-height:1.2}
@@ -33,13 +33,13 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 .nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current=page]{border-color:var(--lime)}
 .nav.right{justify-content:flex-end}
-.logo{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:30px;color:var(--lime);text-decoration:none;letter-spacing:.01em}
+.logo{font-family:"Bebas Neue",sans-serif;font-weight:700;font-size:30px;color:var(--lime);text-decoration:none;letter-spacing:.01em}
 .icon-btn{display:none;place-items:center;width:44px;height:44px;background:none;border:0;border-radius:10px;color:#f4f7e8;cursor:pointer;padding:0}
 .icon-btn:hover{background:#ffffff14}
 .menu-btn .x{display:none}.menu-btn[aria-expanded=true] .x{display:block}.menu-btn[aria-expanded=true] .bars{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .search-panel{background:var(--forest);padding:4px 0 18px;border-top:1px solid #ffffff1f}
-.search-panel input{width:100%;min-height:48px;border-radius:999px;border:0;padding:0 20px;font:16px "Lato",system-ui,sans-serif;background:#fff;color:#1f2419}
+.search-panel input{width:100%;min-height:48px;border-radius:999px;border:0;padding:0 20px;font:16px "Jost",system-ui,sans-serif;background:#fff;color:#1f2419}
 .results{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
 .results a{display:grid;gap:2px;padding:10px 4px;color:#f4f7e8;text-decoration:none;border-bottom:1px solid #ffffff1f}
 .results .tag{color:var(--lime)!important;font-size:11px}.results .none{color:#d8e0c8;padding:10px 4px;font-size:15px}
@@ -85,8 +85,8 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 .cat{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none;display:flex;align-items:end;padding:18px}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,26,0,.75),rgba(0,26,0,0) 60%)}
-.cat span{position:relative;z-index:1;font-family:"Baloo 2",system-ui,sans-serif;font-size:24px;font-weight:700;line-height:1.1}
-.cat small{display:block;font-family:"Lato",system-ui,sans-serif;font-size:13px;font-weight:400;opacity:.9}
+.cat span{position:relative;z-index:1;font-family:"Bebas Neue",system-ui,sans-serif;font-size:24px;font-weight:700;line-height:1.1}
+.cat small{display:block;font-family:"Jost",system-ui,sans-serif;font-size:13px;font-weight:400;opacity:.9}
 
 /* green band */
 .green{background:var(--forest);color:#eef3e2}
@@ -97,7 +97,7 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 .checks li{padding-left:30px;position:relative}
 .checks li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:9px;border-left:3px solid var(--lime);border-bottom:3px solid var(--lime);transform:rotate(-45deg)}
 .signup{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.signup input{flex:1 1 220px;min-height:46px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;padding:0 18px;font:16px "Lato",system-ui,sans-serif}
+.signup input{flex:1 1 220px;min-height:46px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;padding:0 18px;font:16px "Jost",system-ui,sans-serif}
 .signup input::placeholder{color:#d8e0c8}
 .fine{font-size:13px;opacity:.8;margin-top:10px}
 
@@ -139,15 +139,15 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
 /* forms */
 .form{display:grid;gap:16px;max-width:560px}
 .form label{display:grid;gap:6px;font-weight:700;font-size:15px}
-.form input,.form textarea,.form select{font:16px "Lato",system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px}
+.form input,.form textarea,.form select{font:16px "Jost",system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px}
 .form textarea{min-height:140px}
 .form-status{font-size:15px;min-height:1.5em}
 
 /* footer */
-.site-foot{background:var(--forest);color:#dfe7cf;font-size:15px;padding:56px 0 32px}
+.site-foot{background:var(--espresso);color:#efe4d2;font-size:15px;padding:56px 0 32px}
 .foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}
-.site-foot h4{color:var(--lime);font:700 15px "Lato",system-ui,sans-serif;margin:0 0 12px}
+.site-foot h4{color:var(--lime);font:700 15px "Jost",system-ui,sans-serif;margin:0 0 12px}
 .site-foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .site-foot a{text-decoration:none}.site-foot a:hover{text-decoration:underline}
 .foot-disc{border-top:1px solid #ffffff26;margin-top:40px;padding-top:20px;font-size:13px;line-height:1.4;opacity:.85;display:grid;gap:2px}
@@ -166,3 +166,64 @@ h3{font-size:21px;font-weight:600;line-height:1.2}
  .hero.hub.banner{min-height:0;aspect-ratio:auto;align-items:flex-start;background-image:var(--mimg)!important;background-size:100% auto!important;background-position:top center!important;background-repeat:no-repeat;background-color:var(--mbg);padding:calc(56vw + 22px) 0 30px}
  .hero.hub.banner::before{display:none}
 }
+
+/* ═══ Heritage refresh — inspired by club/badge wordmarks ═══
+   Display: Bebas Neue (tall condensed caps). Text/UI: Jost (geometric). Cream on deep green. */
+body{font-family:"Jost",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.7}
+h1,h2,h3{font-family:"Jost",system-ui,sans-serif;font-weight:500;letter-spacing:-.005em}
+h1,h2,.display{font-family:"Bebas Neue","Jost",system-ui,sans-serif;font-weight:400;letter-spacing:.03em;line-height:.95}
+h1{font-size:clamp(46px,6.2vw,84px)}
+h2{font-size:clamp(34px,3.6vw,48px)}
+h3{font-size:20px;line-height:1.25}
+.hero h1{font-size:clamp(46px,5.6vw,76px);text-shadow:none;margin-bottom:18px}
+.hero h1 span{display:block;font-weight:400;opacity:.9}
+.hero p{font-size:16px;line-height:1.6}
+.art-hero h1{font-family:"Jost",system-ui,sans-serif;font-weight:500;letter-spacing:-.015em;line-height:1.1;font-size:clamp(32px,4.2vw,50px)}
+.prose h2,.keytake h2{font-family:"Jost",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.2;font-size:clamp(24px,2.4vw,30px)}
+.keytake h2{font-size:15px;text-transform:uppercase;letter-spacing:.2em}
+.vetbox h3,.note h3{font-family:"Jost",system-ui,sans-serif;font-weight:600}
+/* wordmark + nav */
+.logo{font-family:"Bebas Neue",system-ui,sans-serif;font-weight:400;font-size:36px;letter-spacing:.12em;color:var(--cream);line-height:1;padding-left:.12em}
+.nav{font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.nav a{padding:12px 0;border-bottom-width:1px}
+.mobile-nav a{text-transform:uppercase;letter-spacing:.14em;font-size:14px}
+/* badge-style labels: tracked caps with a fine rule, like EST. — 24 */
+.kicker{font-family:"Jost",system-ui,sans-serif;font-weight:500;font-size:12px;letter-spacing:.3em;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kicker::before{content:"";width:32px;height:1px;background:currentColor;opacity:.75}
+.tag{font-weight:500;font-size:11px;letter-spacing:.2em}
+.crumbs{text-transform:uppercase;letter-spacing:.16em;font-size:11px}
+.byline{text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.meta{letter-spacing:.02em}
+/* buttons: squared, tracked */
+.btn{border-radius:3px;text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:500;min-height:46px;padding:0 24px}
+.signup input,.form input,.form textarea,.form select,.search-panel input{border-radius:4px}
+/* cards & tiles: quieter corners, hairlines */
+.card,.cat,.review,.keytake,.vetbox,.note,.care div,.fit div,.hlist li,.facts div,.traits,.empty{border-radius:6px}
+.art-hero img{border-radius:6px}
+.card .body{padding:18px 20px 22px}
+.card h3{font-size:19px}
+.cat span{font-family:"Bebas Neue",system-ui,sans-serif;font-weight:400;font-size:32px;letter-spacing:.05em;line-height:.95}
+.cat small{font-family:"Jost",system-ui,sans-serif;letter-spacing:.04em;margin-top:4px}
+.section-head h2{line-height:.95}
+.green h2{color:var(--cream)}
+.checks li::before{border-color:var(--cream)}
+.pill{border-radius:3px;letter-spacing:.06em}
+/* footer */
+.site-foot .logo{font-size:40px}
+.site-foot h4{font-family:"Jost",system-ui,sans-serif;font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream)}
+.foot-disc{letter-spacing:.01em}
+
+/* ═══ Brand palette: espresso nav · cream · deep green · navy ═══ */
+.site-head,.mobile-nav.open,.search-panel,.site-foot{background:var(--espresso)}
+.mobile-nav a,.results a{border-color:#ffffff1a}
+.tag{color:var(--navy)}
+a:hover{color:inherit}
+.prose a:hover,.sources a:hover{color:var(--navy)}
+.btn:hover{background:var(--cream);color:var(--forest)}
+.btn.dark{background:var(--forest);color:var(--cream)}.btn.dark:hover{background:var(--navy);color:var(--cream)}
+.card{background:#fffaf2}
+.cat::after{background:linear-gradient(0deg,rgba(40,34,36,.82),rgba(40,34,36,0) 62%)}
+.hero:not(.hub)::before{background:linear-gradient(90deg,rgba(40,34,36,.62) 0%,rgba(40,34,36,.25) 55%,rgba(40,34,36,0) 80%)}
+@media(max-width:600px){.hero.home{min-height:0;align-items:flex-start;background-image:var(--mimg)!important;background-size:100% auto!important;background-position:top center!important;background-repeat:no-repeat;background-color:var(--espresso);padding:calc(66.7vw + 22px) 0 34px}.hero.home::before{display:none}}
+/* White page background */
+body{background:light-dark(#ffffff,#161b1a)}
