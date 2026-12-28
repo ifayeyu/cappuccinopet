@@ -186,8 +186,8 @@ function seedDemo() {
 
 /* ───────── State ───────── */
 const S = { user: null, pets: [], petId: null, d: null, tab: "overview", edit: null, labDraft: null, wunit: "lb" };
-const TABS = [["overview","Today"],["routines","Routines"],["care","Vet visits"],["weights","Weight"],["diet","Diet"],["meds","Meds"],["allergies","Allergies"],["contacts","Contacts"],["measures","Measures"],["history","History"],["labs","Labs"],["report","Report"]];
-const MEMBER_TABS = new Set(["measures","history","labs","report"]);
+const TABS = [["overview","Today"],["routines","Routines"],["weights","Weight"],["diet","Diet"],["meds","Meds"],["allergies","Allergies"],["care","Vet visits"],["contacts","Contacts"],["measures","Measures"],["history","History"],["labs","Labs"],["report","Report"]];
+const MEMBER_TABS = new Set(["care","contacts","measures","history","labs","report"]);
 const locked = tab => MEMBER_TABS.has(tab) && MODE === "local";
 const CARE_KINDS = ["Vaccine","Check-up","Test","Dental","Preventive","Surgery","Grooming","Other"];
 const CARE_PRESETS = [["Rabies vaccine","Vaccine"],["DHPP vaccine","Vaccine"],["Leptospirosis vaccine","Vaccine"],["Bordetella vaccine","Vaccine"],["Lyme vaccine","Vaccine"],["Canine influenza vaccine","Vaccine"],["Annual wellness exam","Check-up"],["Heartworm test","Test"],["Fecal test","Test"],["Bloodwork","Test"],["Dental cleaning","Dental"]];
@@ -253,10 +253,12 @@ function renderLocal(demoBar) {
 }
 function introView() {
   return `<div class="j-intro"><p class="kicker">Pet Journal</p><h1>Your dog's health, in one place</h1>
-   <p>Keep vet visits and vaccines, weight, daily diet, a weekly medication checklist and allergies together, and see what's done and what's coming up. Free for one dog, with no account needed: everything stays in this browser.</p>
+   <p>Keep a daily checklist, routines, weight, daily diet, a weekly medication checklist and allergies together, plus a sitter sheet you can show anyone caring for your dog. Free for one dog, with no account needed: everything stays in this browser.</p>
    <p class="j-actions"><button class="btn j-ghost" data-act="sample">Explore with a sample dog</button></p></div>`;
 }
 const TEASE = {
+  care: ["Vet visits and vaccines", "Keep check-ups and vaccines with what's done and what's due, overdue flags, one-tap \"schedule next\", and links to vet guidance on vaccines. Due visits show up on your Today list."],
+  contacts: ["Vets and sitters", "Keep your vet, emergency vet, sitters, walkers and groomers in one place, with call, text, email and map buttons. They fill in \"Who to call\" on the sitter sheet."],
   measures: ["Body measurements", "Track neck, chest, back length and height over time, for harness sizing and noticing changes in body shape."],
   history: ["Medical history", "Keep health conditions, past surgeries and procedures, illnesses and injuries in one record you can share with any vet."],
   labs: ["Lab results", "Save blood, fecal and urine results. Type them in or import your lab's PDF, and see values outside the lab's range at a glance."],
@@ -273,7 +275,7 @@ function morePetsView() {
 function memberTeaser(tab) {
   const [t, d] = TEASE[tab];
   return `<div class="j-card j-tease"><span class="j-mem">Members</span><h2>${t}</h2><p>${d}</p>
-   <p class="fine">Membership adds all your dogs in one account, measurements, medical history, lab results with PDF import, PDF export, year-over-year comparisons and reminders, plus your journal saved to your account so it follows you to any device. When you join, what you've already entered here comes with you.</p>
+   <p class="fine">Membership adds all your dogs in one account, vet visits and vaccines, a vets and sitters contact book, measurements, medical history, lab results with PDF import, PDF export, year-over-year comparisons and reminders, plus your journal saved to your account so it follows you to any device. When you join, what you've already entered here comes with you.</p>
    <form id="waitf" class="j-form j-wait" novalidate><label>Get an email when membership opens<input name="email" type="email" autocomplete="email" placeholder="Your email" required></label>
     <div class="j-actions"><button class="btn dark" type="submit">Notify me</button><button type="button" class="j-link" data-act="sample">See it with a sample dog</button></div>
     <p class="j-ok" role="status"></p><p class="j-err" role="alert"></p></form>
@@ -432,10 +434,10 @@ function overview(d) {
   const w = d.weights.slice().sort((a, b) => a.date.localeCompare(b.date)); const lw = w[w.length - 1], pw = w[w.length - 2];
   const lastLab = d.labs.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
   const flagged = lastLab ? lastLab.vals.filter(flag).length : 0;
-  return todayPanel(d) + `<div class="j-quick" role="group" aria-label="Quick add"><span class="j-quick-l">Quick add</span>${[["routines","Routine"],["weights","Weight"],["care","Vet visit or vaccine"],["meds","Medication"],["contacts","Contact"]].map(([k, l]) => `<button class="j-chip" data-quick="${k}">+ ${l}</button>`).join("")}</div>
+  return todayPanel(d) + `<div class="j-quick" role="group" aria-label="Quick add"><span class="j-quick-l">Quick add</span>${[["routines","Routine"],["weights","Weight"],["care","Vet visit or vaccine"],["meds","Medication"],["contacts","Contact"]].filter(([k]) => !locked(k)).map(([k, l]) => `<button class="j-chip" data-quick="${k}">+ ${l}</button>`).join("")}</div>
   <div class="j-ov">
-   <div class="j-card"><h3>Coming up</h3>${pend.length ? `<ul class="j-mini">${pend.slice(0, 4).map(c => `<li><span>${esc(c.title)}</span><span class="${overdue(c) ? "j-over" : ""}" title="${c.due_date ? fmtDate(c.due_date) : ""}">${c.due_date ? (overdue(c) ? "Overdue · " : "") + rel(c.due_date) : "No date"}</span></li>`).join("")}</ul>` : `<p class="j-empty">Nothing pending.</p>`}
-    <button class="j-link" data-tab="care">Open vet schedule →</button></div>
+   ${locked("care") ? `<div class="j-card j-lockcard"><h3>Vet visits <svg class="j-lock" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></h3><p class="j-empty">Check-ups and vaccines, with what's due, come with <a href="membership.html">membership</a>.</p><button class="j-link" data-tab="care">Learn more →</button></div>` : `<div class="j-card"><h3>Coming up</h3>${pend.length ? `<ul class="j-mini">${pend.slice(0, 4).map(c => `<li><span>${esc(c.title)}</span><span class="${overdue(c) ? "j-over" : ""}" title="${c.due_date ? fmtDate(c.due_date) : ""}">${c.due_date ? (overdue(c) ? "Overdue · " : "") + rel(c.due_date) : "No date"}</span></li>`).join("")}</ul>` : `<p class="j-empty">Nothing pending.</p>`}
+    <button class="j-link" data-tab="care">Open vet schedule →</button></div>`}
    <div class="j-card"><h3>Weight</h3>${lw ? `<p class="j-big">${round(toUnit(lw.value, lw.unit, S.wunit))} <small>${S.wunit}</small></p><p class="fine">${fmtDate(lw.date)}${pw ? ` · ${deltaText(toUnit(lw.value, lw.unit, S.wunit) - toUnit(pw.value, pw.unit, S.wunit), S.wunit)} since ${fmtDate(pw.date)}` : ""}</p>${spark(w.map(x => toUnit(x.value, x.unit, S.wunit)))}` : `<p class="j-empty">No weights yet.</p>`}
     <button class="j-link" data-tab="weights">Log weight →</button></div>
    ${MODE === "local" ? "" : `<div class="j-card"><h3>Latest lab results</h3>${lastLab ? `<p><b>${fmtDate(lastLab.date)}</b> · ${esc(cap(lastLab.kind))}${lastLab.clinic ? " · " + esc(lastLab.clinic) : ""}</p><p class="fine">${lastLab.vals.length} values${flagged ? ` · <span class="j-over">${flagged} outside the lab's range</span>` : ""}</p>` : `<p class="j-empty">No lab results yet.</p>`}
@@ -631,7 +633,7 @@ function todayItems(d, day = today()) {
   const items = [];
   d.routines.filter(r => routineOn(r, day)).forEach(r => items.push({ key: "r" + r.id, kind: r.kind || "Routine", title: r.title, sub: r.amount || "", time: r.time || "", done: !!routineDone(d, r, day), act: `data-rdone="${r.id}"` }));
   d.meds.filter(m => dueOn(m, day)).forEach(m => medSlots(m).forEach(sl => items.push({ key: "m" + m.id + sl, kind: "Medicine", title: m.name, sub: [m.dose, sl !== "Any time" ? sl.toLowerCase() : ""].filter(Boolean).join(" · "), time: SLOT_TIME[sl] || "", done: !!doseFor(d, m, day, sl), act: `data-dose="${m.id}|${day}|${sl}"` })));
-  d.care.filter(c => !isDone(c) && c.due_date && c.due_date <= day).forEach(c => items.push({ key: "c" + c.id, kind: c.due_date < day ? "Overdue" : "Vet", title: c.title, sub: c.due_date < day ? `was due ${fmtDate(c.due_date)}` : (c.clinic || ""), time: "", done: false, act: `data-done="${c.id}"` }));
+  if (!locked("care")) d.care.filter(c => !isDone(c) && c.due_date && c.due_date <= day).forEach(c => items.push({ key: "c" + c.id, kind: c.due_date < day ? "Overdue" : "Vet", title: c.title, sub: c.due_date < day ? `was due ${fmtDate(c.due_date)}` : (c.clinic || ""), time: "", done: false, act: `data-done="${c.id}"` }));
   return items.sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
 }
 function todayPanel(d) {
@@ -831,7 +833,8 @@ function summaryView(d) {
     ...d.meds.filter(m => current(m) && !isPeriodic(m)).flatMap(m => medSlots(m).map(sl => ({ t: SLOT_TIME[sl] || "", what: m.name + (sl !== "Any time" ? ` (${sl.toLowerCase()})` : ""), amt: m.dose || "", when: m.schedule === "Certain days of the week" ? list(m.days).join(", ") : "" })))]
     .sort((a, b) => (a.t || "99").localeCompare(b.t || "99"));
   const meds = d.meds.filter(current);
-  const cs = d.contacts.slice().sort((a, b) => ROLE_ORDER(a.role) - ROLE_ORDER(b.role));
+  const cs = locked("contacts") ? [] : d.contacts.slice().sort((a, b) => ROLE_ORDER(a.role) - ROLE_ORDER(b.role));
+  const showCare = !locked("care");
   const diet = d.diet.filter(current);
   const alerts = [d.allergies.length && `<p class="j-alert"><b>Allergies:</b> ${d.allergies.map(a => esc(a.allergen) + (a.reaction ? ` (${esc(a.reaction)})` : "")).join("; ")}</p>`,
     P.fears && `<p class="j-alert"><b>Scared of:</b> ${esc(P.fears)}</p>`].filter(Boolean).join("");
@@ -850,11 +853,11 @@ function summaryView(d) {
    ${meds.length ? `<table class="j-table"><thead><tr><th>Medicine</th><th>Dose</th><th>How often</th><th>For</th></tr></thead><tbody>${meds.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.dose || "")}</td><td>${esc(schedText(m))}</td><td>${esc(m.reason || "")}</td></tr>`).join("")}</tbody></table>` : `<p class="j-empty">None.</p>`}
    ${P.likes || P.dislikes || P.habits ? `<div class="j-traits">${pill("Loves", P.likes)}${pill("Dislikes", P.dislikes)}${pill("Habits and house rules", P.habits)}</div>` : ""}
    <h3>Who to call</h3>
-   ${cs.length ? `<div class="j-contacts sheet">${cs.map(c => contactCard(c, true)).join("")}</div>` : `<div class="j-fill"><p>Owner: ______________________ Phone: ________________</p><p>Vet clinic: ____________________ Phone: ________________</p><p class="fine j-noprint">Add contacts in the Contacts tab to fill this in.</p></div>`}
-   <div class="j-two r">
+   ${cs.length ? `<div class="j-contacts sheet">${cs.map(c => contactCard(c, true)).join("")}</div>` : `<div class="j-fill"><p>Owner: ______________________ Phone: ________________</p><p>Vet clinic: ____________________ Phone: ________________</p><p>Emergency vet: ________________ Phone: ________________</p><p class="fine j-noprint">${locked("contacts") ? `Write these in, or keep a contact book with <a href="membership.html">membership</a>.` : "Add contacts in the Contacts tab to fill this in."}</p></div>`}
+   ${showCare ? `<div class="j-two r">
     <div><h3>Vaccines (most recent)</h3>${lastVax.length ? `<ul class="j-plain">${lastVax.map(c => `<li>${esc(c.title)} <span class="fine">· ${fmtDate(c.done_date)}</span></li>`).join("")}</ul>` : `<p class="j-empty">None logged.</p>`}</div>
     <div><h3>Coming up</h3>${pend.length ? `<ul class="j-plain">${pend.map(c => `<li>${esc(c.title)} <span class="fine">· ${c.due_date ? fmtDate(c.due_date) : "no date"}</span></li>`).join("")}</ul>` : `<p class="j-empty">Nothing scheduled.</p>`}</div>
-   </div>
+   </div>` : ""}
    ${P.notes ? `<h3>Notes</h3><p>${esc(P.notes)}</p>` : ""}
    <p class="fine j-rfoot">From the Cappuccino Pet Journal (cappuccino.pet). A record kept by the owner, not veterinary advice. In an emergency, call the vet or emergency vet above.</p></div>`;
 }

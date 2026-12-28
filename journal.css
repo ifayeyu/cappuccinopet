@@ -202,3 +202,4 @@
 .j-intro{max-width:none}.j-intro>p{max-width:62ch}
 .j-intro h1,.j-auth-intro h1{white-space:nowrap;font-size:clamp(40px,5.9vw,60px)!important}
 @media(max-width:700px){.j-intro h1,.j-auth-intro h1{white-space:normal;font-size:40px!important}.j-avatar{width:84px;height:84px;font-size:44px}}
+.j-lockcard{background:#faf6ef}.j-lockcard h3{display:flex;align-items:center;gap:8px}.j-lockcard .j-lock{opacity:.6}

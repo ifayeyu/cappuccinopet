@@ -235,3 +235,10 @@ strong,b{font-weight:600}
 .kicker{font-size:11px}
 .nav a{white-space:nowrap}
 .hero .kicker{font-size:11px}
+/* Support Us page */
+.prose .lead{font-size:19px;line-height:1.6;margin:0 0 24px}
+.support-cta{background:#fff1db;border-radius:14px;padding:26px 28px;margin:0 0 36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.support-cta .btn{font-size:15px}.support-cta .fine{margin:0;flex:1 1 240px}
+.prose ul.checks2{list-style:none;padding:0;margin:12px 0 28px}
+.prose ul.checks2 li{padding-left:28px;position:relative;margin-bottom:10px}
+.prose ul.checks2 li::before{content:"";position:absolute;left:2px;top:7px;width:13px;height:7px;border-left:2.5px solid var(--forest);border-bottom:2.5px solid var(--forest);transform:rotate(-45deg)}
